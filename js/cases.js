@@ -3,21 +3,21 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  /* фильтр кейсов: данных о принадлежности кейсов к направлениям нет — переключается только активное состояние */
-  const tags = $$("[data-ktag]");
-  const sel = $("[data-kselect]");
+  /* фильтр кейсов: переключается активное состояние */
+  const tags = $$(".js-ktag");
+  const sel = $(".js-kselect");
   if (tags.length || sel) {
     const setActive = (v) => {
-      tags.forEach((t) => { const on = t.dataset.ktag === v; t.classList.toggle("is-on", on); t.setAttribute("aria-pressed", on); });
+      tags.forEach((t) => { const on = t.dataset.ktag === v; t.classList.toggle("is-on", on); t.setAttribute("aria-pressed", String(on)); });
       if (sel) sel.value = v;
     };
     tags.forEach((t) => t.addEventListener("click", () => setActive(t.classList.contains("is-on") ? "" : t.dataset.ktag)));
     if (sel) sel.addEventListener("change", () => setActive(sel.value));
   }
 
-  /* «Показать ещё»: скрытые на этой ширине кейсы (телефон — после трёх, две колонки — девятый) открываются по три */
-  const more = $("[data-kmore]");
-  const grid = $("[data-kgrid]");
+  /* «Показать ещё» */
+  const more = $(".js-kmore");
+  const grid = $(".js-kgrid");
   if (more && grid) {
     more.addEventListener("click", () => {
       const hidden = $$(".kcard", grid).filter((c) => getComputedStyle(c).display === "none");
@@ -27,32 +27,50 @@
     });
   }
 
-  /* форма записи на акцию: обязателен только телефон */
-  const form = $("[data-lform]");
+  /* форма записи на акцию: телефон + чекбокс согласия */
+  const form = $(".js-lform");
   if (form) {
-    const phone = $("[data-lphone]", form);
-    const note = $("[data-lnote]", form);
-    phone.addEventListener("input", () => {
-      let d = phone.value.replace(/\D/g, "");
-      if (d.startsWith("8")) d = "7" + d.slice(1);
-      if (!d.startsWith("7")) d = "7" + d;
-      const p = d.slice(1, 11);
-      let out = "+7";
-      if (p.length) out += " (" + p.slice(0, 3);
-      if (p.length >= 3) out += ")";
-      if (p.length > 3) out += " " + p.slice(3, 6);
-      if (p.length > 6) out += "-" + p.slice(6, 8);
-      if (p.length > 8) out += "-" + p.slice(8, 10);
-      phone.value = out;
-    });
+    const phone = $(".js-lphone", form);
+    const consent = $(".js-consent", form);
+    const noteOk = $(".js-form-ok", form);
+    const noteErr = $(".js-form-err", form);
+    if (phone) {
+      phone.addEventListener("input", () => {
+        let d = phone.value.replace(/\D/g, "");
+        if (d.startsWith("8")) d = "7" + d.slice(1);
+        if (!d.startsWith("7")) d = "7" + d;
+        const p = d.slice(1, 11);
+        let out = "+7";
+        if (p.length) out += " (" + p.slice(0, 3);
+        if (p.length >= 3) out += ")";
+        if (p.length > 3) out += " " + p.slice(3, 6);
+        if (p.length > 6) out += "-" + p.slice(6, 8);
+        if (p.length > 8) out += "-" + p.slice(8, 10);
+        phone.value = out;
+      });
+    }
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-      const field = phone.closest(".field");
-      const ok = phone.value.replace(/\D/g, "").length === 11;
-      field.classList.remove("is-err");
-      if (!ok) { void field.offsetWidth; field.classList.add("is-err"); }
-      note.classList.toggle("is-ok", ok);
-      note.textContent = ok ? "Это тестовая страница: заявка никуда не отправляется." : "Заполните поля, отмеченные звёздочкой.";
+      let ok = true;
+      if (phone) {
+        const field = phone.closest(".field");
+        const phoneOk = phone.value.replace(/\D/g, "").length === 11;
+        if (field) field.classList.remove("is-err");
+        if (!phoneOk) {
+          if (field) { void field.offsetWidth; field.classList.add("is-err"); }
+          ok = false;
+        }
+      }
+      if (consent) {
+        const wrap = consent.closest(".consent-check");
+        if (wrap) wrap.classList.remove("is-err");
+        if (!consent.checked) {
+          if (wrap) { void wrap.offsetWidth; wrap.classList.add("is-err"); }
+          ok = false;
+        }
+      }
+      if (noteOk) noteOk.hidden = !ok;
+      if (noteErr) noteErr.hidden = ok;
     });
   }
 })();

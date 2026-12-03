@@ -144,13 +144,13 @@
 
   .docs--list { display: grid; gap: 16px; overflow: visible; scroll-snap-type: none; padding: 0 var(--gutter); }
   .docs--list .doc { width: auto; }
-  .docs--list .doc__photo--m { aspect-ratio: 348 / 220; }
+  .docs--list .doc__photo { aspect-ratio: 348 / 220; }
   .docs--list .doc__body { flex: none; gap: 8px; padding: 16px 20px 0; }
   .docs--list .doc__exp { font-weight: 400; font-size: 16px; line-height: 22px; }
-  .docs--list .doc__meta-m span { color: var(--gray); font-size: 16px; line-height: 22px; }
+  .docs--list .doc__metro { color: var(--gray); font-size: 16px; line-height: 22px; }
   .docs--list .doc__chips .chip--m { padding: 5px 8px; font-weight: 400; }
   .docs--list .doc__chips .chip--more { padding-left: 0; }
-  .docs--list .doc__side .doc__more-m { margin: 8px 20px; }
+  .docs--list .doc__side .doc__more { margin: 8px 20px; }
   .docs--list .doc__side .btn--primary { margin: 0 20px 24px; }
   .vlist__btn { height: 52px; padding: 0 28px; border: 0; box-shadow: var(--shadow-bevel); font-weight: 500; font-size: 16px; line-height: 20px; }
   .vlist__btn:hover { box-shadow: var(--shadow-bevel-hover); }

@@ -13,7 +13,7 @@
 .pl-kl { display: flex; flex-direction: column; padding-bottom: 40px; }
 .pl-kl__list { display: grid; gap: 40px; }
 .pl-kl__map { margin-top: 40px; }
-.pl-kl .mcard--full { top: min(var(--y), calc(100% - 226px)); } /* на планшете карточка не уходит за низ карты */
+.pl-kl .mcard { top: min(var(--y, 50%), calc(100% - 226px)); } /* на планшете карточка не уходит за низ карты */
 
 .pl-clinic { display: grid; grid-template-columns: minmax(0, 1038fr) minmax(0, 732fr); gap: 30px; padding-inline: var(--gutter); }
 .pl-clinic[hidden] { display: none; }
@@ -56,10 +56,11 @@
 .pl-route__pin, .pl-route__back { display: none; }
 .pl-route__body { padding-top: clamp(20px, calc(20px + 20 * (100vw - 390px) / 1530), 40px); padding-bottom: clamp(28px, calc(28px + 32 * (100vw - 390px) / 1530), 60px); }
 .pl-route__tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
-.pl-route__tab { padding: 16px 24px; font-size: 18px; line-height: 24px; color: var(--gray); }
+.pl-route__tab { padding: 16px 24px; font-size: 18px; line-height: 24px; color: var(--gray); cursor: pointer; }
 .pl-route__tab.is-on { color: var(--graphite); font-weight: 500; box-shadow: inset 0 -2px 0 var(--graphite); }
 .pl-route__tab:disabled { cursor: default; }
 .pl-route__text { margin-top: clamp(16px, calc(16px + 16 * (100vw - 390px) / 1530), 32px); max-width: 1200px; }
+.pl-route__text[hidden] { display: none; }
 
 /* адрес и контакты */
 .pl-contacts { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; padding-bottom: clamp(28px, calc(28px + 32 * (100vw - 390px) / 1530), 60px); }

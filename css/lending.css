@@ -98,9 +98,10 @@
 .lform__fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: clamp(16px, calc(16px + 28 * (100vw - 390px) / 1530), 44px); }
 .lform .field input { padding: clamp(16px, calc(16px + 6 * (100vw - 390px) / 1530), 22px); font-size: clamp(16px, calc(16px + 6 * (100vw - 390px) / 1530), 22px); line-height: clamp(22px, calc(22px + 8 * (100vw - 390px) / 1530), 30px); }
 .lform .field input::placeholder { opacity: 1; }
-.lform__submit { display: flex; align-items: center; gap: 24px; margin-top: clamp(16px, calc(16px + 14 * (100vw - 390px) / 1530), 30px); }
+.lform__submit { display: grid; justify-items: start; gap: 20px; margin-top: clamp(16px, calc(16px + 14 * (100vw - 390px) / 1530), 30px); }
 .lform__submit .btn { flex: none; }
-.lform .form-note { margin-top: 16px; }
+.lform .form-note-wrap { margin-top: 16px; }
+.lform .form-note { margin-top: 0; }
 
 /* ---------- адаптив ---------- */
 @media (max-width: 1599px) {

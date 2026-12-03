@@ -2,14 +2,17 @@
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* окно «Оставить отзыв»: крестик, подложка, Esc; фокус внутри окна; прокрутка страницы заблокирована */
-  const modal = document.querySelector("[data-rmodal]");
+  /* окно «Оставить отзыв» */
+  const modal = document.querySelector(".js-rmodal");
   if (modal) {
     const box = modal.querySelector(".rmodal__box");
-    const form = modal.querySelector("[data-rform]");
+    const form = modal.querySelector(".js-rform");
     const select = form.querySelector("select");
     const text = form.querySelector("textarea");
     const textField = text.closest(".rfield");
+    const consent = form.querySelector(".js-consent");
+    const noteOk = form.querySelector(".js-form-ok");
+    const noteErr = form.querySelector(".js-form-err");
     let opener = null;
 
     const isOpen = () => modal.classList.contains("is-open");
@@ -19,6 +22,8 @@
       modal.classList.add("is-open");
       modal.setAttribute("aria-hidden", "false");
       document.body.classList.add("is-locked");
+      if (noteOk) noteOk.hidden = true;
+      if (noteErr) noteErr.hidden = true;
       setTimeout(() => form.querySelector("input").focus({ preventScroll: true }), reduce ? 0 : 80);
     };
     const close = () => {
@@ -27,11 +32,15 @@
       modal.setAttribute("aria-hidden", "true");
       document.body.classList.remove("is-locked");
       textField.classList.remove("is-err");
+      if (consent) {
+        const cw = consent.closest(".consent-check");
+        if (cw) cw.classList.remove("is-err");
+      }
       if (opener) opener.focus({ preventScroll: true });
     };
 
-    document.querySelectorAll("[data-rmodal-open]").forEach((b) => b.addEventListener("click", () => open(b)));
-    modal.querySelectorAll("[data-rmodal-close]").forEach((b) => b.addEventListener("click", close));
+    document.querySelectorAll(".js-rmodal-open").forEach((b) => b.addEventListener("click", () => open(b)));
+    modal.querySelectorAll(".js-rmodal-close").forEach((b) => b.addEventListener("click", close));
     document.addEventListener("keydown", (ev) => {
       if (!isOpen()) return;
       if (ev.key === "Escape") { close(); return; }
@@ -41,37 +50,47 @@
       else if (!ev.shiftKey && (document.activeElement === last || !box.contains(document.activeElement))) { first.focus(); ev.preventDefault(); }
     });
 
-    /* «Врач» серым, пока врач не выбран — как подсказка в остальных полях */
     const syncSelect = () => select.classList.toggle("is-empty", !select.value);
     select.addEventListener("change", syncSelect);
     syncSelect();
 
-    /* обязательное поле в макете одно — «Текст отзыва: *». Отправки нет, состояния «спасибо» в макете нет — окно закрывается */
     text.addEventListener("input", () => textField.classList.remove("is-err"));
     form.addEventListener("submit", (ev) => {
       ev.preventDefault();
+      let ok = true;
       textField.classList.remove("is-err");
       if (!text.value.trim()) {
         void textField.offsetWidth;
         textField.classList.add("is-err");
         text.focus();
-        return;
+        ok = false;
       }
+      if (consent) {
+        const cw = consent.closest(".consent-check");
+        if (cw) cw.classList.remove("is-err");
+        if (!consent.checked) {
+          if (cw) { void cw.offsetWidth; cw.classList.add("is-err"); }
+          ok = false;
+        }
+      }
+      if (noteOk) noteOk.hidden = !ok;
+      if (noteErr) noteErr.hidden = ok;
+      if (!ok) return;
       form.reset();
       syncSelect();
-      close();
+      setTimeout(close, reduce ? 0 : 900);
     });
   }
 
-  /* «Только с видео»: ручка переезжает, затем переход на соседнюю страницу (отзывы ↔ видеоотзывы) */
-  document.querySelectorAll("[data-rswitch]").forEach((a) => {
+  /* «Только с видео» */
+  document.querySelectorAll(".js-rswitch").forEach((a) => {
     const initial = a.classList.contains("is-on");
-    const set = (on) => { a.classList.toggle("is-on", on); a.setAttribute("aria-checked", on); };
+    const set = (on) => { a.classList.toggle("is-on", on); a.setAttribute("aria-checked", String(on)); };
     const go = () => {
       set(!initial);
       setTimeout(() => { location.href = a.href; }, reduce ? 0 : 300);
     };
-    addEventListener("pageshow", (ev) => { if (ev.persisted) set(initial); }); /* «назад» из кэша браузера — вернуть исходное положение */
+    addEventListener("pageshow", (ev) => { if (ev.persisted) set(initial); });
     a.addEventListener("click", (ev) => {
       if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
       ev.preventDefault();
