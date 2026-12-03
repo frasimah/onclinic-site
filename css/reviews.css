@@ -1,0 +1,84 @@
+/* Группа «Отзывы»: страницы «Отзывы», «Видеоотзывы» и окно «Оставить отзыв» (макеты 1920 / 390). Поверх styles.css. */
+
+/* шапка страницы: H1 ближе к крошкам, чем в общем phead (85 px против 108 на 1920) */
+.rv-page .phead { padding-bottom: 0; }
+.rv-page .phead__title { margin-top: clamp(34px, calc(34px + 51 * (100vw - 390px) / 1530), 85px); }
+
+.rv { padding-bottom: 96px; }
+
+/* «Только с видео» + «Оставить отзыв» */
+.rv__bar { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-top: clamp(32px, calc(32px + 18 * (100vw - 390px) / 1530), 50px); padding-bottom: 20px; }
+.rv__add { padding: 0 32px; font-weight: 400; margin-bottom: 3px; } /* в макете переключатель опущен на 3 px ниже кнопки */
+.rv-switch { display: inline-flex; align-items: center; gap: clamp(12px, calc(12px + 10 * (100vw - 390px) / 1530), 22px); font-size: var(--fs-b); line-height: var(--lh-b); -webkit-tap-highlight-color: transparent; }
+.rv-switch__track { position: relative; width: 72px; height: 38px; flex: none; border: 1px solid var(--line); border-radius: 100px; background: #fff; transition: border-color .25s var(--ease); }
+.rv-switch__track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 30px; height: 30px; border-radius: 50%; background: var(--line); transition: transform .35s var(--ease-out), background .35s var(--ease); }
+.rv-switch.is-on .rv-switch__track::after { transform: translateX(34px); background: var(--graphite); }
+.rv-switch:hover .rv-switch__track { border-color: var(--gray); }
+.rv-switch:focus-visible { outline: none; }
+.rv-switch:focus-visible .rv-switch__track { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--graphite); }
+
+/* сетка карточек */
+.rv__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.rv-body { display: grid; gap: clamp(12px, calc(12px + 8 * (100vw - 390px) / 1530), 20px); align-content: start; }
+.rv-date { opacity: .34; }
+.rv-doc { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; }
+.rv-link { display: inline-flex; align-items: center; gap: 12px; padding: 8px 18px 10px 0; transition: color .2s; }
+.rv-link .arr { transition: transform .25s var(--ease); }
+.rv-link:hover { color: var(--accent); }
+.rv-link:hover .arr { transform: translate(2px, -2px); }
+
+/* отзыв текстом */
+.rv-card { display: flex; flex-direction: column; gap: 50px; padding: calc(clamp(24px, 2.083vw, 40px) - 1px); /* поле 40 вместе с рамкой, как обводка внутрь в макете */ border: 1px solid var(--line); border-radius: 2px; background: #fff; transition: box-shadow .4s var(--ease); }
+.rv-card:hover { box-shadow: 0 18px 40px rgba(16, 16, 16, .06); }
+
+/* видеоотзыв: превью без проигрывания (видеофайлов в макете нет) */
+.vrev { display: flex; flex-direction: column; }
+.vrev__media { position: relative; aspect-ratio: 885 / 367; overflow: hidden; background: var(--light); }
+.vrev__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transform-origin: 50% 0; transition: transform 1.2s var(--ease-out); }
+.vrev:hover .vrev__media img { transform: scale(1.03); }
+.vrev__play { position: absolute; left: clamp(16px, calc(16px + 8 * (100vw - 390px) / 1530), 24px); bottom: clamp(16px, calc(16px + 8 * (100vw - 390px) / 1530), 24px); width: 80px; height: 80px; border-radius: 50%; display: grid; place-items: center; background: rgba(16, 16, 16, .05); -webkit-backdrop-filter: blur(10px) saturate(1.15); backdrop-filter: blur(10px) saturate(1.15); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 0 6px 18px rgba(16, 16, 16, .08); transition: transform .3s var(--ease), background .3s var(--ease); }
+.vrev__play svg { width: 24px; height: 24px; margin-left: 8px; }
+.vrev__play:hover { transform: scale(1.06); background: rgba(16, 16, 16, .14); }
+.vrev__play:focus-visible { outline: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 0 0 0 2px #fff, 0 0 0 4px var(--graphite); }
+.vrev__body { flex: 1; display: flex; flex-direction: column; gap: 40px; padding: calc(clamp(24px, 2.083vw, 40px) - 1px); border: 1px solid var(--line); }
+
+/* «Показать ещё» */
+.rv__more { display: flex; justify-content: center; padding-top: 12px; }
+.rv--video .rv__more { padding-top: 24px; }
+.rv__more .btn { padding: 0 20px; font-weight: 400; }
+
+/* ---------- планшет ---------- */
+@media (max-width: 1023px) {
+  .rv__grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- телефон (макет 390) ---------- */
+@media (max-width: 767px) {
+  .rv { padding-bottom: 28px; }
+  .rv__bar { flex-direction: column-reverse; align-items: stretch; gap: 28px; padding-top: 32px; padding-bottom: 28px; }
+  .rv__add { width: 100%; margin: 0; padding: 0 24px; font-weight: 500; font-size: 16px; line-height: 20px; }
+  .rv-switch { align-self: flex-start; font-size: 16px; line-height: 22px; }
+
+  /* лента: линия на всю ширину сверху, между отзывами — разделители по полям */
+  .rv__grid { gap: 0; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); border-top: 1px solid var(--line); }
+  .rv-item { padding: 28px 0; border-bottom: 1px solid var(--line); }
+  .rv-item:first-child { padding-top: 40px; }
+  .rv-item:last-child { border-bottom: 0; }
+  .rv-card { gap: 20px; border-width: 0 0 1px; border-radius: 0; }
+  .rv-card:last-child { border-bottom: 0; }
+  .rv-card:hover { box-shadow: none; }
+  .rv-link { padding: 8px 12px 10px 0; align-items: flex-start; }
+  .rv-link .arr { margin-top: 1px; }
+
+  .vrev__media { aspect-ratio: 350 / 367; }
+  .vrev__media img { object-position: var(--mx, 50%) 50%; transform-origin: var(--mx, 50%) 0; }
+  .vrev__body { padding: 20px 0 0; border: 0; gap: 20px; }
+
+  .rv__more, .rv--video .rv__more { justify-content: flex-start; padding-top: 8px; }
+  .rv__more .btn { height: 52px; padding: 0 28px; font-weight: 500; font-size: 16px; line-height: 20px; }
+  .rv-page .cta { border-top: 0; } /* в макете после «Показать ещё» фото записи идёт без линии */
+}
+/* широкий телефон: квадратное превью видео становится слишком высоким */
+@media (min-width: 560px) and (max-width: 767px) {
+  .vrev__media { aspect-ratio: 16 / 10; }
+}

@@ -1,0 +1,305 @@
+/* ОН КЛИНИК — группа «places»: Наши клиники, Клиника на Таганской, Оборудование, O2one-H810. Поверх styles.css.
+   Размеры — из макетов 1920 / 390; между ними — плавно (clamp от 390 до 1920). */
+
+.pl-m { display: none; }
+.pl-rule { height: 1px; margin: 10px var(--gutter); border: 0; background: var(--line); }
+@media (min-width: 768px) { .pl-nosnav .snav { display: none; } }
+
+/* ================= Наши клиники ================= */
+.pl-phead { padding-bottom: clamp(24px, calc(24px + 26 * (100vw - 390px) / 1530), 50px); }
+.pl-phead .phead__title { margin-top: clamp(34px, calc(34px + 46 * (100vw - 390px) / 1530), 80px); }
+.pl-phead .phead__lead { margin-top: clamp(12px, calc(12px + 6 * (100vw - 390px) / 1530), 18px); max-width: 733px; }
+
+.pl-kl { display: flex; flex-direction: column; padding-bottom: 40px; }
+.pl-kl__list { display: grid; gap: 40px; }
+.pl-kl__map { margin-top: 40px; }
+.pl-kl .mcard--full { top: min(var(--y), calc(100% - 226px)); } /* на планшете карточка не уходит за низ карты */
+
+.pl-clinic { display: grid; grid-template-columns: minmax(0, 1038fr) minmax(0, 732fr); gap: 30px; padding-inline: var(--gutter); }
+.pl-clinic[hidden] { display: none; }
+.pl-clinic__photo { position: relative; display: block; aspect-ratio: 1038 / 660; overflow: hidden; border-radius: 2px; background: var(--light); }
+.pl-clinic__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+@media (min-width: 1024px) { .pl-clinic__photo { aspect-ratio: auto; } } /* в два столбца фото по высоте карточки */
+.pl-clinic:hover .pl-clinic__photo img { transform: scale(1.03); }
+.pl-clinic__card { display: flex; flex-direction: column; gap: 40px; padding: 40px 30px; border: 1px solid var(--line); border-radius: 2px; background: #fff; }
+.pl-clinic__info { display: grid; gap: 30px; }
+.pl-clinic__head { display: grid; gap: 10px; }
+.pl-clinic__head a, .pl-clinic__list a { transition: color .2s; }
+.pl-clinic__head a:hover, .pl-clinic__list a:hover { color: var(--accent); }
+.pl-clinic__metro { font-size: var(--fs-b); line-height: var(--lh-b); }
+.pl-clinic__list { margin: 0; display: grid; gap: 24px; }
+.pl-clinic__list > div + div { padding-top: 23px; border-top: 1px solid var(--line); }
+.pl-clinic__list dt, .pl-contacts dt { font-weight: 500; font-size: 14px; line-height: 20px; color: var(--gray); }
+.pl-clinic__list dd { margin: 8px 0 0; font-size: var(--fs-b); line-height: var(--lh-b); }
+.pl-clinic__btns { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.pl-clinic__map { width: 56px; height: 56px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #fff; box-shadow: var(--shadow-bevel); transition: box-shadow .25s var(--ease); }
+.pl-clinic__map:hover { box-shadow: var(--shadow-bevel-hover); }
+.pl-clinic__map:active { background: var(--light); box-shadow: var(--shadow-bevel-press); }
+
+/* ================= Клиника на Таганской ================= */
+.pl-hero { padding-top: 20px; padding-bottom: clamp(28px, calc(28px + 32 * (100vw - 390px) / 1530), 60px); }
+.pl-hero__grid { display: grid; grid-template-columns: minmax(0, 733fr) minmax(0, 885fr); column-gap: clamp(30px, 9.48vw, 182px); align-items: center; margin-top: clamp(30px, calc(30px + 30 * (100vw - 390px) / 1530), 60px); }
+.pl-hero__grid--single { grid-template-columns: minmax(0, 1fr); row-gap: clamp(24px, 3vw, 48px); }
+.pl-hero__title { white-space: nowrap; }
+@media (max-width: 1199px) { .pl-hero__title { white-space: normal; } }
+.pl-contacts__cta { padding-bottom: clamp(28px, calc(28px + 32 * (100vw - 390px) / 1530), 60px); }
+.pl-hero__text { display: flex; flex-direction: column; align-items: flex-start; }
+.pl-hero__lead { margin-top: clamp(12px, calc(12px + 6 * (100vw - 390px) / 1530), 18px); max-width: 733px; }
+.pl-hero__btn { margin-top: clamp(16px, calc(16px + 14 * (100vw - 390px) / 1530), 30px); }
+.pl-hero__photo { aspect-ratio: 885 / 590; overflow: hidden; border-radius: 2px; background: var(--light); }
+.pl-hero__photo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* как добраться */
+.pl-route__map { position: relative; aspect-ratio: 1800 / 620; overflow: hidden; border-radius: 2px; background: var(--light); }
+.pl-route__map picture { position: absolute; inset: 0; }
+.pl-route__map img { width: 100%; height: 100%; object-fit: cover; }
+.pl-route__pin, .pl-route__back { display: none; }
+.pl-route__body { padding-top: clamp(20px, calc(20px + 20 * (100vw - 390px) / 1530), 40px); padding-bottom: clamp(28px, calc(28px + 32 * (100vw - 390px) / 1530), 60px); }
+.pl-route__tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.pl-route__tab { padding: 16px 24px; font-size: 18px; line-height: 24px; color: var(--gray); }
+.pl-route__tab.is-on { color: var(--graphite); font-weight: 500; box-shadow: inset 0 -2px 0 var(--graphite); }
+.pl-route__tab:disabled { cursor: default; }
+.pl-route__text { margin-top: clamp(16px, calc(16px + 16 * (100vw - 390px) / 1530), 32px); max-width: 1200px; }
+
+/* адрес и контакты */
+.pl-contacts { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; padding-bottom: clamp(28px, calc(28px + 32 * (100vw - 390px) / 1530), 60px); }
+.pl-contacts > div { padding: 30px 0; border-bottom: 1px solid var(--line); }
+.pl-contacts > div:nth-child(-n+2) { padding-top: 0; }
+.pl-contacts dd { margin: 8px 0 0; font-size: var(--fs-bl); line-height: var(--lh-bl); }
+.pl-contacts a { transition: color .2s; }
+.pl-contacts a:hover { color: var(--accent); }
+
+/* что есть в клинике / оборудование клиники */
+.pl-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 50px 30px; padding: 0 var(--gutter); }
+.pl-card { display: flex; flex-direction: column; gap: 30px; }
+.pl-card__photo { aspect-ratio: 428 / 610; overflow: hidden; border-radius: 2px; }
+.pl-card__photo--ph { background: var(--line); }
+.pl-card__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+.pl-card:hover .pl-card__photo img { transform: scale(1.04); }
+.pl-card__body { display: grid; gap: 12px; align-content: start; }
+a.pl-card .h4 { transition: color .2s; }
+a.pl-card:hover .h4 { color: var(--accent); }
+.pl-eqc { padding-bottom: clamp(28px, calc(28px + 32 * (100vw - 390px) / 1530), 60px); }
+.pl-eqc .pl-card__photo { aspect-ratio: 1 / 1; }
+.pl-btn { padding-top: 60px; }
+.pl-btn--awards { padding-top: 40px; }
+
+/* награды */
+.pl-awards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 30px; padding: 0 var(--gutter); }
+.pl-award { margin: 0; display: grid; gap: 18px; align-content: start; }
+.pl-award__img { aspect-ratio: 275 / 154; overflow: hidden; }
+.pl-award__img--ph { background: var(--light); }
+.pl-award__img img { width: 100%; height: 100%; object-fit: cover; }
+.pl-award__img img.is-fit { object-fit: contain; }
+
+/* фотогалерея */
+.pl-gal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; padding: 0 var(--gutter) clamp(28px, calc(28px + 32 * (100vw - 390px) / 1530), 60px); }
+.pl-gal__item { aspect-ratio: 580 / 387; overflow: hidden; background: var(--light); }
+.pl-gal__item picture { display: block; height: 100%; }
+.pl-gal__item img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+.pl-gal__item:hover img { transform: scale(1.03); }
+
+/* лицензии: шапка и кнопка по макету клиники */
+.pl-lics .sec-btn { padding-top: 40px; }
+.pl-lics .lic img { height: auto; } /* атрибут height=441 иначе держит высоту при другой ширине карточки */
+
+/* о клинике */
+.pl-about { display: grid; grid-template-columns: minmax(0, 760px) minmax(0, 860px); justify-content: space-between; column-gap: 60px; padding-top: 60px; padding-bottom: 60px; }
+.pl-about__text { display: grid; gap: 24px; align-content: start; }
+
+/* администрация */
+.pl-adm { display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 0 var(--gutter) clamp(28px, calc(28px + 32 * (100vw - 390px) / 1530), 60px); scroll-padding-inline: var(--gutter); }
+.pl-adm::-webkit-scrollbar { display: none; }
+.pl-adm__card { margin: 0; flex: 0 0 calc((100% - 3 * var(--gap)) / 4); scroll-snap-align: start; display: grid; gap: 20px; align-content: start; }
+.pl-adm__photo { aspect-ratio: 428 / 640; overflow: hidden; background: linear-gradient(180deg, #FFFFFF 0%, #CDCDCD 100%); }
+.pl-adm__photo img { width: 100%; height: 100%; object-fit: cover; }
+.pl-adm__card figcaption { display: grid; gap: 14px; }
+@media (min-width: 768px) { .pl-adm__card figcaption .b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; } }
+
+/* ================= Оборудование ================= */
+.pl-ohero { padding-top: 20px; padding-bottom: clamp(28px, calc(28px + 118 * (100vw - 390px) / 1530), 146px); }
+.pl-ohero__grid { display: grid; grid-template-columns: minmax(0, 885fr) minmax(0, 885fr); column-gap: 30px; align-items: start; margin-top: 30px; }
+.pl-ohero__text { padding-top: 55px; }
+.pl-ohero__lead { margin-top: 55px; font: 400 var(--fs-h3)/var(--lh-h3) var(--serif); }
+.pl-ohero__photo { aspect-ratio: 885 / 597; overflow: hidden; background: var(--light); }
+.pl-ohero__photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.pl-eq { display: grid; grid-template-columns: minmax(0, 733fr) minmax(0, 730fr); column-gap: clamp(30px, 17.45vw, 335px); align-items: center; padding: 40px 0; border-top: 1px solid var(--line); }
+.pl-eq:last-child { border-bottom: 1px solid var(--line); }
+.pl-eq:nth-child(even) { grid-template-columns: minmax(0, 730fr) minmax(0, 733fr); }
+.pl-eq:nth-child(even) .pl-eq__photo { order: 2; }
+.pl-eq__photo { display: block; aspect-ratio: 733 / 531; overflow: hidden; background: var(--light); }
+.pl-eq__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+.pl-eq:hover .pl-eq__photo img { transform: scale(1.03); }
+.pl-eq__text { display: flex; flex-direction: column; align-items: flex-start; }
+.pl-eq__title { font: 400 clamp(24px, calc(24px + 4 * (100vw - 390px) / 1530), 28px)/clamp(28px, calc(28px + 4 * (100vw - 390px) / 1530), 32px) var(--serif); }
+.pl-eq__title a { transition: color .2s; }
+.pl-eq__title a:hover { color: var(--accent); }
+.pl-eq__desc { margin-top: clamp(12px, calc(12px + 12 * (100vw - 390px) / 1530), 24px); }
+.pl-eq__btn { margin-top: clamp(16px, calc(16px + 20 * (100vw - 390px) / 1530), 36px); }
+
+/* ================= O2one-H810 ================= */
+.pl-ahero { padding-top: clamp(10px, calc(10px + 84 * (100vw - 390px) / 1530), 94px); }
+.pl-ahero__grid { display: grid; grid-template-columns: minmax(0, 880fr) minmax(0, 880fr); grid-template-rows: auto 1fr; grid-template-areas: "top photo" "bot photo"; column-gap: 40px; margin-top: 34px; }
+.pl-ahero__top { grid-area: top; }
+.pl-ahero__bot { grid-area: bot; }
+.pl-ahero__photo { grid-area: photo; aspect-ratio: 880 / 585; overflow: hidden; }
+.pl-ahero__photo img { width: 100%; height: 100%; object-fit: contain; }
+.pl-ahero__title { max-width: 774px; font: 400 clamp(36px, calc(36px + 24 * (100vw - 390px) / 1530), 60px)/clamp(40px, calc(40px + 20 * (100vw - 390px) / 1530), 60px) var(--serif); }
+.pl-ahero__lead { margin-top: clamp(12px, calc(12px + 54 * (100vw - 390px) / 1530), 66px); max-width: 900px; }
+.pl-facts { margin: 50px 0 0; display: flex; flex-wrap: wrap; gap: 30px 50px; }
+.pl-facts dt { font-weight: 500; font-size: 14px; line-height: 18px; }
+.pl-facts dd { margin: 8px 0 0; }
+.pl-ahero__btn { margin-top: 62px; padding: 0 40px; }
+
+.pl-a-sec { padding-top: clamp(40px, calc(40px + 80 * (100vw - 390px) / 1530), 120px); }
+.pl-a-h { font: 400 clamp(30px, calc(30px + 10 * (100vw - 390px) / 1530), 40px)/clamp(34px, calc(34px + 12 * (100vw - 390px) / 1530), 46px) var(--serif); margin-bottom: clamp(24px, calc(24px + 16 * (100vw - 390px) / 1530), 40px); }
+.pl-a-how .pl-a-h { margin-bottom: clamp(24px, calc(24px + 6 * (100vw - 390px) / 1530), 30px); }
+.pl-a-how__text { max-width: calc(1400px + 2 * var(--gutter)); font: 400 clamp(20px, calc(20px + 8 * (100vw - 390px) / 1530), 28px)/clamp(26px, calc(26px + 6 * (100vw - 390px) / 1530), 32px) var(--serif); }
+.pl-effects li { padding: 18px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-bl); line-height: var(--lh-bl); color: var(--gray); }
+
+.pl-areas { margin-top: clamp(60px, 6.25vw, 120px); padding: clamp(40px, calc(40px + 50 * (100vw - 390px) / 1530), 90px) var(--gutter); border-top: 1px solid var(--light); }
+.pl-areas__list { display: flex; flex-wrap: wrap; gap: 30px 40px; }
+.pl-areas__list li { padding: 12px 24px; border-radius: 2px; background: #fff; font-size: var(--fs-bl); line-height: var(--lh-bl); color: var(--gray); }
+.pl-areas__note { margin-top: 40px; max-width: 1100px; font-size: var(--fs-bl); line-height: var(--lh-bl); color: var(--gray); }
+
+.pl-a-other { padding-top: clamp(40px, calc(40px + 90 * (100vw - 390px) / 1530), 130px); padding-bottom: clamp(0px, calc(89 * (100vw - 390px) / 1530), 89px); }
+.pl-a-other .pl-a-h { margin-bottom: clamp(24px, calc(24px + 26 * (100vw - 390px) / 1530), 50px); }
+.pl-oths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; padding: 0 var(--gutter); }
+.pl-oth { display: flex; flex-direction: column; }
+.pl-oth__photo { display: block; aspect-ratio: 573 / 400; overflow: hidden; }
+.pl-oth__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+.pl-oth__photo img.is-fit { object-fit: contain; }
+.pl-oth:hover .pl-oth__photo img { transform: scale(1.03); }
+.pl-oth .h4 { margin-top: 18px; }
+.pl-oth .h4 a { transition: color .2s; }
+.pl-oth .h4 a:hover { color: var(--accent); }
+.pl-oth__desc { margin-top: 18px; font-size: var(--fs-bl); line-height: var(--lh-bl); color: var(--gray); }
+.pl-oth__more { margin-top: auto; padding-top: 37px; align-self: flex-start; }
+.pl-oth__more:hover { color: var(--accent); }
+
+/* ================= адаптив ================= */
+@media (min-width: 768px) {
+  .pl-a-h { letter-spacing: -0.02em; } /* в макете −0.8 px у заголовков 40 px */
+}
+@media (max-width: 1599px) {
+  .pl-clinic { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } /* кнопки карточки помещаются в одну строку */
+}
+@media (max-width: 1365px) {
+  .pl-clinic__card { padding: 32px 24px; gap: 32px; }
+  .pl-awards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pl-adm__card { flex-basis: calc((100% - 2 * var(--gap)) / 3); }
+}
+@media (max-width: 1199px) {
+  .pl-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pl-oths { gap: 24px; }
+  .pl-ohero__grid { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
+  .pl-ohero__text { padding-top: 0; }
+  .pl-ahero__grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "top" "photo" "bot"; row-gap: 40px; }
+}
+@media (max-width: 1023px) {
+  .pl-clinic { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .pl-clinic__photo { border-radius: 2px 2px 0 0; }
+  .pl-clinic__card { border-top: 0; border-radius: 0 0 2px 2px; }
+  .pl-hero__grid { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
+  .pl-gal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pl-about { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
+  .pl-adm__card { flex-basis: calc((100% - var(--gap)) / 2); }
+}
+
+/* телефон — по макетам 390 */
+@media (max-width: 767px) {
+  .pl-d { display: none; }
+  .pl-m { display: inline; }
+  .pl-rule { display: none; }
+  .pl .sec-head { flex-wrap: nowrap; align-items: center; }
+  .pl .crumbs-in { display: block; } /* длинная последняя крошка переносится по словам, а не целиком */
+  .pl .sec-head .h2 { flex: 1; min-width: 0; }
+
+  /* наши клиники */
+  .pl-kl { padding-bottom: 0; }
+  .pl-kl__map { order: 1; margin: 0 0 40px; }
+  .pl-kl__list { order: 2; gap: 0; }
+  .pl-clinic { gap: 20px; padding: 32px 20px; border-top: 1px solid var(--line); }
+  .pl-clinic__photo { aspect-ratio: 350 / 233; border-radius: 2px; }
+  .pl-clinic__card { padding: 0; border: 0; border-radius: 0; gap: 20px; }
+  .pl-clinic__info { gap: 16px; }
+  .pl-clinic__list { gap: 12px; }
+  .pl-clinic__list > div + div { padding-top: 0; border-top: 0; }
+  .pl-clinic__btns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+  .pl-clinic__btns .btn { height: 52px; padding: 0 12px; font-size: 16px; line-height: 20px; }
+  .pl-clinic__map { display: none; }
+
+  /* клиника */
+  .pl-hero { padding-top: 10px; }
+  .pl-hero__grid { row-gap: 20px; }
+  .pl-hero__btn { align-self: stretch; height: 56px; font-size: 16px; line-height: 20px; }
+  .pl-hero__photo { aspect-ratio: 334 / 223; }
+  .pl-route__map { aspect-ratio: 350 / 340; }
+  .pl-route__pin { display: flex; }
+  .pl-route__back { display: inline-flex; align-items: center; }
+  .pl-route__tabs { gap: 8px; }
+  .pl-route__tab { padding: 12px; font-size: 16px; line-height: 22px; }
+  .pl-route__tab.is-on { line-height: 20px; padding-block: 12px 14px; }
+  .pl-contacts { grid-template-columns: minmax(0, 1fr); }
+  .pl-contacts > div, .pl-contacts > div:nth-child(2) { padding: 16px 0; }
+  .pl-contacts > div:first-child { padding-top: 0; }
+  .pl-contacts > div:last-child { border-bottom: 0; }
+
+  .pl-cards, .pl-awards, .pl-gal, .pl-oths { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding: 0 20px; scrollbar-width: none; scroll-padding-inline: 20px; }
+  .pl-cards::-webkit-scrollbar, .pl-awards::-webkit-scrollbar, .pl-gal::-webkit-scrollbar, .pl-oths::-webkit-scrollbar { display: none; }
+  .pl-cards > *, .pl-awards > *, .pl-gal > *, .pl-oths > * { flex: none; width: 300px; scroll-snap-align: start; }
+  .pl-card { gap: 0; border: 1px solid var(--line); border-radius: 2px; overflow: hidden; }
+  .pl-card__photo { aspect-ratio: 300 / 428; border-radius: 0; }
+  .pl-eqc .pl-card__photo { aspect-ratio: 300 / 367; }
+  .pl-card__body { padding: 16px 16px 20px; }
+  .pl-eqc { padding-bottom: 28px; }
+  .pl-btn, .pl-docs .sec-btn, .pl-lics .sec-btn { padding: 24px 20px 28px; }
+  .pl-award { gap: 12px; padding: 16px 16px 20px; border: 1px solid var(--line); border-radius: 2px; }
+  .pl-award__img { aspect-ratio: 266 / 154; }
+  .pl-gal { padding-bottom: 28px; }
+  .pl-gal__item { aspect-ratio: 300 / 387; }
+  .pl-lics .snav { display: flex; }
+  .pl-lics .lic { width: 300px; padding: 12px; }
+  .pl-about { padding: 28px 20px; }
+  .pl-adm { gap: 12px; padding: 0 20px 28px; scroll-padding-inline: 20px; }
+  .pl-adm__card { flex: 0 0 300px; gap: 12px; padding: 16px 16px 20px; border: 1px solid var(--line); border-radius: 2px; }
+  .pl-adm__photo { aspect-ratio: 266 / 399; }
+
+  /* оборудование */
+  .pl-ohero { padding-top: 10px; padding-bottom: 28px; }
+  .pl-ohero__grid { margin-top: 34px; row-gap: 24px; }
+  .pl-ohero__lead { margin-top: 12px; font: 400 18px/26px var(--sans); color: var(--gray); }
+  .pl-ohero__photo { margin-inline: calc(-1 * var(--gutter)); aspect-ratio: 390 / 263; }
+  .pl-eqs { padding: 0; }
+  .pl-eq, .pl-eq:nth-child(even) { grid-template-columns: minmax(0, 1fr); row-gap: 20px; padding: 28px 20px; }
+  .pl-eq:first-child { padding-top: 40px; }
+  .pl-eq:last-child { border-bottom: 0; }
+  .pl-eq:nth-child(even) .pl-eq__photo { order: 0; }
+  .pl-eq__photo { aspect-ratio: 350 / 254; }
+  .pl-eq__btn { height: auto; padding: 0; background: none; box-shadow: none; font-size: 16px; line-height: 20px; }
+  .pl-eq__btn:hover, .pl-eq__btn:active { background: none; box-shadow: none; }
+
+  /* O2one-H810 */
+  .pl-ahero__grid { row-gap: 24px; }
+  .pl-ahero__photo { margin-inline: calc(-1 * var(--gutter)); aspect-ratio: 390 / 259; }
+  .pl-ahero__bot { padding-top: 4px; }
+  .pl-facts { margin-top: 0; flex-direction: column; gap: 20px; }
+  .pl-facts dt { line-height: 20px; }
+  .pl-ahero__btn { width: 100%; height: 56px; margin: 28px 0 28px; font-size: 16px; line-height: 20px; }
+  .pl-a-how { padding-bottom: 28px; }
+  .pl-a-how__text { font: 400 18px/26px var(--sans); }
+  .pl-effects { padding-bottom: 28px; }
+  .pl-effects li { padding: 12px 0; }
+  .pl-effects li:first-child { padding-top: 0; }
+  .pl-effects li:last-child { border-bottom: 0; }
+  .pl-areas { margin-top: 0; padding: 40px 20px 28px; border-top-color: var(--line); }
+  .pl-areas .pl-a-h { margin-bottom: 24px; }
+  .pl-areas__list { gap: 8px; }
+  .pl-areas__list li { padding: 10px 16px; border: 1px solid var(--line); }
+  .pl-areas__note { margin-top: 24px; }
+  .pl-oth { padding: 16px 16px 20px; border: 1px solid var(--line); border-radius: 2px; }
+  .pl-oth__photo { aspect-ratio: 268 / 400; }
+  .pl-oth .h4, .pl-oth__desc { margin-top: 12px; }
+  .pl-oth__more { padding-top: 12px; font-size: 16px; line-height: 20px; }
+}

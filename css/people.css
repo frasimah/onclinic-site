@@ -1,0 +1,229 @@
+/* Группа «people»: «Наши врачи» (vrachi), «Врач» (vrach), «Администрация» (administraciya).
+   Значения — из макетов 1920 / 390; между ними — плавно (clamp) или по брейкпоинтам кита 1365 / 1199 / 1023 / 767. */
+
+/* шапка внутренней страницы: в макетах группы H1 стоит на 85px ниже крошек (в ките — 108px) */
+.people .phead__title { margin-top: clamp(34px, calc(34px + 51 * (100vw - 390px) / 1530), 85px); }
+
+/* ================= Наши врачи ================= */
+.vrachi .phead { padding-bottom: 22px; }
+
+/* фильтры «Направление» / «Клиника» */
+.vf { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: clamp(24px, calc(24px + 31 * (100vw - 390px) / 1530), 55px); }
+.vf__row { display: flex; align-items: flex-start; gap: 12px; }
+.vf__label { flex: none; width: 124px; color: var(--gray); font-size: 18px; line-height: 48px; } /* по центру первого ряда чипов */
+.vf__chips { display: flex; flex-wrap: wrap; gap: 12px; min-width: 0; }
+.fchip { flex: none; height: 48px; padding: 0 20px; border: 1px solid var(--line); border-radius: 2px; background: #fff; font-size: 18px; line-height: 24px; white-space: nowrap; transition: background .3s var(--ease), color .3s var(--ease), border-color .3s; }
+.fchip:hover { border-color: var(--graphite); }
+.fchip.is-on { background: var(--graphite); border-color: var(--graphite); color: #fff; }
+
+/* список врачей: карточки из B.doctors(), сеткой (на телефоне — столбиком, а не лентой) */
+.vlist__more { padding-top: clamp(24px, calc(24px + 88 * (100vw - 390px) / 1530), 112px); padding-bottom: clamp(28px, calc(28px + 32 * (100vw - 390px) / 1530), 60px); }
+.vlist__btn { height: 58px; padding: 0 20px; border: 1px solid var(--line); box-shadow: none; font-weight: 400; }
+.vlist__btn:hover { box-shadow: none; border-color: var(--graphite); }
+.vlist__btn:active { box-shadow: none; }
+
+/* фото команды */
+.team { padding-bottom: 40px; }
+.team__photo { aspect-ratio: 1800 / 792; overflow: hidden; border-radius: 2px; background: var(--light); }
+.team__photo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ================= Врач ================= */
+.dr-head { padding-top: 20px; padding-bottom: 60px; }
+.dr-head__grid { display: grid; grid-template-columns: minmax(0, 580fr) minmax(0, 1190fr); gap: var(--gap); align-items: start; margin-top: clamp(22px, calc(22px + 18 * (100vw - 390px) / 1530), 40px); }
+.dr-side { display: grid; gap: 18px; position: sticky; top: 100px; } /* правая колонка выше фото — фото с кнопкой едут вместе с ней */
+.dr-photo { aspect-ratio: 580 / 696; overflow: hidden; border-radius: 2px; background: #fff; }
+.dr-photo img { width: 100%; height: 100%; object-fit: cover; }
+.dr-side .btn { width: 100%; }
+.dr-main { min-width: 0; }
+.dr-top { display: grid; justify-items: start; gap: 20px; padding-bottom: 50px; }
+.dr-top__head { display: grid; gap: 14px; }
+.dr-rev { height: 44px; padding: 0 16px; gap: 8px; }
+.dr-metro { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-weight: 500; font-size: 18px; line-height: 24px; }
+.dr-metro__lbl { color: var(--gray); font-size: 14px; line-height: 20px; }
+.dr-metro__dot { width: 14px; height: 14px; flex: none; border-radius: 50%; background: linear-gradient(90deg, #1DBBEE 50%, #225CC0 50%); }
+.dr-quote { margin: 0; display: grid; justify-items: start; gap: 24px; padding: 50px 0; border-top: 1px solid var(--line); }
+.dr-quote img { width: 50px; height: 40px; }
+.dr-spec { display: grid; gap: 20px; padding: 50px 0 40px; border-top: 1px solid var(--line); }
+.dr-spec__list { display: flex; flex-wrap: wrap; gap: 12px; }
+.dr-spec__item { display: inline-flex; align-items: center; gap: 10px; padding: 12px 16px 12px 18px; border: 1px solid var(--graphite); border-radius: 2px; font-weight: 500; font-size: 18px; line-height: 24px; transition: color .2s, border-color .2s; }
+.dr-spec__item:hover { color: var(--accent); border-color: var(--accent); }
+.arr12 { width: 12px; height: 12px; flex: none; transition: transform .25s var(--ease); }
+.dr-spec__item:hover .arr12 { transform: translate(2px, -2px); }
+.dr-awards { display: flex; gap: 30px; padding: 30px 0; }
+.dr-award { flex: 0 1 428px; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 24px; padding: 24px 0; text-align: center; font-weight: 500; font-size: 14px; line-height: 20px; }
+.dr-award img { width: 44px; height: auto; flex: none; }
+.dr-award p { max-width: 291px; }
+
+/* о враче, образование… */
+.dr-about { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 60px var(--gap); padding-top: 40px; padding-bottom: 60px; }
+.dr-block { display: grid; gap: 24px; align-content: start; padding: 30px 0; }
+.dr-block--wide { grid-column: 1 / -1; }
+.dr-text { max-width: 1190px; }
+.dr-text p + p { margin-top: var(--lh-b); }
+.dr-list { list-style: disc; padding-left: 26px; }
+
+/* прайс-лист */
+.dr-prices { padding-bottom: 60px; }
+.dr-price { border-top: 1px solid var(--line); }
+.dr-price__row { display: flex; align-items: center; gap: 40px; min-height: 96px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.dr-price__name { flex: 1; min-width: 0; }
+.dr-price__cost { display: flex; align-items: baseline; gap: 20px; white-space: nowrap; }
+.dr-price__old { color: var(--gray); font-weight: 500; font-size: 18px; line-height: 24px; }
+.dr-price__btn { flex: none; }
+
+/* видео с участием врача */
+.dr-vids-sec { padding-bottom: 60px; }
+.dr-vid { display: grid; gap: 30px; align-content: start; }
+.dr-vid__media { position: relative; display: block; aspect-ratio: 885 / 498; overflow: hidden; border-radius: 2px; background: var(--light); }
+.dr-vid__media > img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+.dr-vid__media:hover > img { transform: scale(1.04); }
+/* кнопка «смотреть» — в левом нижнем углу, не на лице */
+.dr-vid__play { position: absolute; left: 24px; bottom: 24px; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; padding-left: 4px; background: rgba(16, 16, 16, .1); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35); transition: transform .25s var(--ease); }
+.dr-vid__media:hover .dr-vid__play { transform: scale(1.08); }
+.dr-vid__body { display: grid; gap: 18px; justify-items: start; }
+.dr-vid__doc { display: inline-flex; align-items: center; gap: 10px; font-size: var(--fs-b); line-height: var(--lh-b); transition: color .2s; }
+.dr-vid__doc:hover { color: var(--accent); }
+
+/* дипломы и сертификаты (блок «Лицензии» без кнопки) */
+.lics-wrap--dipl { padding-bottom: 60px; }
+.lics-wrap--dipl .lic img { height: auto; } /* у img есть height=441 — без этого на узких карточках пропорция ломается */
+
+/* ================= Администрация ================= */
+.adm .phead { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; padding-bottom: clamp(28px, calc(28px + 76 * (100vw - 390px) / 1530), 104px); }
+.adm .crumbs-in { grid-column: 1 / -1; }
+.adm .phead__title, .adm .phead__lead { grid-column: 1; }
+.adm .phead__lead { max-width: none; margin-top: clamp(12px, calc(12px + 43 * (100vw - 390px) / 1530), 55px); color: var(--graphite); font: 400 var(--fs-h3)/var(--lh-h3) var(--serif); }
+.adm-photo { grid-column: 2; grid-row: 2 / span 2; margin-top: 30px; aspect-ratio: 885 / 597; overflow: hidden; background: var(--light); }
+.adm-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.adm-boss-sec { padding-bottom: 30px; }
+.adm-boss { display: flex; gap: clamp(40px, 9.5vw, 182px); padding: 40px; border: 1px solid var(--line); border-radius: 2px; }
+.adm-boss__photo { width: min(386px, 30%); flex: none; align-self: flex-start; aspect-ratio: 386 / 464; overflow: hidden; border-radius: 2px; background: #fff; }
+.adm-boss__photo img, .pcard__photo img { width: 100%; height: 100%; object-fit: cover; }
+.adm-boss__body, .pcard__body { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 30px; }
+.adm-boss__text, .pcard__text { display: grid; gap: 14px; }
+.adm-boss__title { display: flex; flex-direction: column; }
+.adm-btn { width: 300px; max-width: 100%; padding: 0 20px; font-weight: 400; }
+
+.adm-team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); padding-bottom: 6px; }
+.pcard { display: flex; gap: 40px; padding: 40px; border: 1px solid var(--line); border-radius: 2px; }
+.pcard__photo { width: min(300px, 38%); flex: none; align-self: flex-start; aspect-ratio: 300 / 360; overflow: hidden; border-radius: 2px; background: #fff; }
+
+/* ================= адаптив ================= */
+@media (max-width: 1199px) {
+  .adm-team { grid-template-columns: minmax(0, 1fr); }
+  .adm .phead { display: block; }
+  .adm-photo { margin-top: 40px; }
+  .adm-boss { gap: 40px; }
+  .adm-boss__photo { width: min(300px, 37%); }
+  .dr-awards { flex-wrap: wrap; }
+  .dr-award { flex: 1 1 260px; max-width: 428px; }
+}
+@media (max-width: 1023px) {
+  .dr-about { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .dr-vid__play { left: 16px; bottom: 16px; width: 48px; height: 48px; }
+  .dr-vid__play img { width: 15px; height: 16px; }
+}
+@media (min-width: 768px) {
+  /* ленты прокрутки нужны только на телефоне: на десктопе не обрезаем рамку фокуса */
+  .vf__chips, .dr-awards { overflow: visible; }
+  .dr-vids-sec .snav { display: none; }
+  .dr-vids { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); padding-inline: var(--gutter); overflow: visible; }
+}
+
+/* ---------- телефон (макеты 390) ---------- */
+@media (max-width: 767px) {
+  /* врачи: фильтры — подпись над лентой чипов с прокруткой */
+  .vrachi .phead { padding-bottom: 28px; }
+  .vf { gap: 16px; }
+  .vf__row { flex-direction: column; align-items: stretch; gap: 8px; }
+  .vf__label { width: auto; font-size: 16px; line-height: 22px; }
+  .vf__chips { flex-wrap: nowrap; gap: 8px; overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .vf__chips::-webkit-scrollbar { display: none; }
+  .fchip { height: 46px; font-size: 16px; line-height: 22px; }
+
+  .docs--list { display: grid; gap: 16px; overflow: visible; scroll-snap-type: none; padding: 0 var(--gutter); }
+  .docs--list .doc { width: auto; }
+  .docs--list .doc__photo--m { aspect-ratio: 348 / 220; }
+  .docs--list .doc__body { flex: none; gap: 8px; padding: 16px 20px 0; }
+  .docs--list .doc__exp { font-weight: 400; font-size: 16px; line-height: 22px; }
+  .docs--list .doc__meta-m span { color: var(--gray); font-size: 16px; line-height: 22px; }
+  .docs--list .doc__chips .chip--m { padding: 5px 8px; font-weight: 400; }
+  .docs--list .doc__chips .chip--more { padding-left: 0; }
+  .docs--list .doc__side .doc__more-m { margin: 8px 20px; }
+  .docs--list .doc__side .btn--primary { margin: 0 20px 24px; }
+  .vlist__btn { height: 52px; padding: 0 28px; border: 0; box-shadow: var(--shadow-bevel); font-weight: 500; font-size: 16px; line-height: 20px; }
+  .vlist__btn:hover { box-shadow: var(--shadow-bevel-hover); }
+  .vlist__btn:active { box-shadow: var(--shadow-bevel-press); }
+
+  .team { padding: 40px 0; border-top: 1px solid var(--line); } /* в макете 390 фото команды стоит вплотную к фото записи — разведено */
+  .team__photo { aspect-ratio: 390 / 172; border-radius: 0; }
+
+  /* врач: первый экран в один столбец */
+  .dr-head { padding-top: 10px; padding-bottom: 0; }
+  .dr-head__grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .dr-side { gap: 12px; position: static; }
+  .dr-photo { aspect-ratio: 350 / 420; }
+  .dr-side .btn { font-size: 16px; line-height: 20px; }
+  .dr-top { gap: 12px; padding-bottom: 20px; }
+  .dr-top .doc__exp { gap: 12px; }
+  .dr-rev { height: 52px; padding: 0 28px; font-size: 16px; line-height: 20px; }
+  .dr-rev .arr { display: none; }
+  .dr-metro { font-size: 16px; line-height: 20px; }
+  .dr-quote { gap: 12px; padding: 20px 0; margin-top: 28px; border-top: 0; }
+  .dr-spec { gap: 12px; padding: 20px 0; margin-top: 28px; border-top: 0; }
+  .dr-spec__list { flex-direction: column; gap: 16px; }
+  .dr-spec__item { justify-content: space-between; padding: 12px; font-size: 16px; line-height: 20px; }
+  .dr-awards { flex-wrap: nowrap; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 28px calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter) 28px; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .dr-awards::-webkit-scrollbar { display: none; }
+  .dr-award { flex: none; width: 300px; max-width: none; gap: 8px; padding: 16px; border: 1px solid var(--line); border-radius: 2px; scroll-snap-align: start; }
+  .dr-award img { width: 30px; }
+  .dr-award p { max-width: 192px; }
+
+  .dr-about { display: block; padding: 0; }
+  .dr-block { gap: 12px; padding: 40px var(--gutter) 28px; border-top: 1px solid var(--line); }
+  .dr-list { padding-left: 24px; }
+
+  .dr-prices { padding-bottom: 28px; }
+  .dr-price { border-top: 0; }
+  .dr-price__row { flex-wrap: wrap; gap: 8px 12px; min-height: 0; padding: 16px 0; }
+  .dr-price__row:last-child { border-bottom: 0; }
+  .dr-price__row--one { padding-top: 0; }
+  .dr-price__row:not(.dr-price__row--one) .dr-price__name { flex-basis: 100%; }
+  .dr-price__cost { flex: 1; gap: 12px; }
+  .dr-price__old { font-size: 16px; line-height: 20px; }
+  .dr-price__btn { height: auto; padding: 0; background: none; box-shadow: none; font-size: 16px; line-height: 20px; }
+  .dr-price__btn:hover, .dr-price__btn:active { background: none; box-shadow: none; color: var(--accent); }
+
+  .dr-vids-sec { padding-bottom: 28px; }
+  /* длинные заголовки секций: счётчик справа от заголовка, как в макете 390 */
+  .dr-vids-sec .sec-head, .lics-wrap--dipl .sec-head { flex-wrap: nowrap; }
+  .dr-vids-sec .sec-head .h2, .lics-wrap--dipl .sec-head .h2 { flex: 1; min-width: 0; }
+  .dr-vids { gap: 12px; padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
+  .dr-vid { width: 300px; gap: 16px; padding: 16px 16px 20px; border: 1px solid var(--line); border-radius: 2px; }
+  .dr-vid__media { aspect-ratio: 266 / 150; }
+  .dr-vid__play { left: 10px; bottom: 10px; width: 36px; height: 36px; padding-left: 2px; }
+  .dr-vid__play img { width: 12px; height: 13px; }
+  .dr-vid__body { gap: 12px; justify-items: stretch; }
+  .dr-vid__doc { display: flex; justify-content: space-between; align-items: flex-start; }
+  .dr-vid__doc .arr { margin-top: 2px; }
+
+  .lics-wrap--dipl { padding-bottom: 28px; }
+  .lics-wrap--dipl .snav { display: flex; }
+  .lics-wrap--dipl .lic { width: 300px; padding: 12px; }
+
+  /* администрация */
+  .adm .phead { padding-bottom: 0; }
+  .adm .phead__lead { color: var(--gray); font: 400 18px/26px var(--sans); }
+  .adm-photo { margin: 24px calc(-1 * var(--gutter)) 0; aspect-ratio: 390 / 263; }
+  .adm-boss-sec, .adm-team { padding: 28px 0 0; }
+  .adm-team { display: block; padding: 0; }
+  .adm-boss, .pcard { flex-direction: column; gap: 20px; padding: 28px var(--gutter); border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+  .adm-boss { padding-top: 40px; }
+  .adm-boss__photo { width: 100%; }
+  .pcard__photo { width: 300px; max-width: 100%; }
+  .adm-boss__body, .pcard__body { gap: 16px; }
+  .adm-boss__role { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .adm-btn { width: auto; height: auto; padding: 0; background: none; box-shadow: none; font-weight: 500; font-size: 16px; line-height: 20px; }
+  .adm-btn:hover, .adm-btn:active { background: none; box-shadow: none; color: var(--accent); }
+}
