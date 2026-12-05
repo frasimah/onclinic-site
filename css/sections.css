@@ -190,6 +190,23 @@ button.sx-row__tog:hover { color: var(--accent); }
 .sx-sub__in--boxes > :first-child { margin-top: 10px; }
 .sx-sub__in--boxes > :last-child { margin-bottom: 20px; }
 
+@media (min-width: 1024px) {
+  .sx-list > .sx-item > .sx-row { margin-inline: -24px; padding-inline: 24px; }
+  .sx-row--l1 { padding-inline: 20px 24px; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .sx-row:hover { background: var(--graphite); border-color: var(--graphite); color: #fff; }
+  .sx-row:hover .sx-row__name,
+  .sx-row:hover .sx-row__name:hover,
+  .sx-row:hover .sx-row__now,
+  .sx-row:hover .sx-row__tog,
+  .sx-row:hover button.sx-row__tog:hover { color: #fff; }
+  .sx-row:hover .sx-row__price s { color: rgba(255, 255, 255, .55); }
+  .sx-row:hover .sx-row__btn { background: #fff; color: var(--graphite); box-shadow: none; }
+  .sx-row:hover .sx-row__btn:hover { background: #EDEDED; color: var(--graphite); box-shadow: 0 8px 20px -6px rgba(0, 0, 0, .45); transform: translateY(-1.5px); }
+  .sx-row:hover .sx-row__btn:active { background: #E0E0E0; color: var(--graphite); transform: translateY(0) scale(.97); }
+}
+
 .sx-nf-sec { padding-top: 60px; padding-bottom: 60px; }
 .sx-nf { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 30px; border: 1px solid var(--line); border-radius: 2px; }
 .sx-nf__text { display: grid; gap: 18px; max-width: 733px; }
