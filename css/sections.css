@@ -185,17 +185,17 @@ button.sx-row__tog:hover { color: var(--accent); }
 .sx-row--l2 { grid-template-columns: minmax(0, 1fr) auto auto; padding: 15px 16px 15px 30px; border: 1px solid var(--line); }
 .sx-sub { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease); }
 .sx-item.is-open > .sx-sub { grid-template-rows: 1fr; }
-.sx-sub__in { min-height: 0; overflow: hidden; padding-left: 30px; }
-.sx-sub__in--boxes { padding-left: 0; display: grid; gap: 16px; }
+.sx-sub__in { min-height: 0; overflow: hidden; padding-left: 30px; padding-right: 24px; margin-right: -24px; }
+.sx-sub__in--boxes { padding-left: 0; padding-right: 0; margin-right: 0; display: grid; gap: 16px; }
 .sx-sub__in--boxes > :first-child { margin-top: 10px; }
 .sx-sub__in--boxes > :last-child { margin-bottom: 20px; }
 
-@media (min-width: 768px) {
-  .sx-list > .sx-item > .sx-row { margin-inline: -24px; padding-inline: 24px; }
-  .sx-row--l1, .sx-item--l1.is-open > .sx-row { padding-inline: 20px 24px; }
-}
+.sx-row--l0, .sx-row--l1 { position: relative; isolation: isolate; }
 @media (hover: hover) and (pointer: fine) {
-  .sx-row:hover { background: var(--graphite); border-color: var(--graphite); color: #fff; }
+  .sx-row--l0::before, .sx-row--l1::before { content: ""; position: absolute; inset: -1px -24px; z-index: -1; background: var(--graphite); opacity: 0; pointer-events: none; transition: opacity .22s ease; }
+  .sx-row--l0:hover, .sx-row--l1:hover { z-index: 1; border-color: transparent; color: #fff; }
+  .sx-row--l0:hover::before, .sx-row--l1:hover::before { opacity: 1; }
+  .sx-row--l2:hover { background: var(--graphite); border-color: var(--graphite); color: #fff; }
   .sx-row:hover .sx-row__name,
   .sx-row:hover .sx-row__name:hover,
   .sx-row:hover .sx-row__now,
@@ -353,16 +353,17 @@ button.sx-row__tog:hover { color: var(--accent); }
   .sx-cat__lead { color: var(--graphite); }
   .sx-list { padding-bottom: 28px; }
   .sx-row { padding: 16px 0; }
-  .sx-list > .sx-item > .sx-row { margin-inline: -16px; padding: 16px; }
-  .sx-list > .sx-item:first-child > .sx-row { border-top: 0; }
+  .sx-list > .sx-item:first-child > .sx-row { border-top: 0; padding-top: 0; }
   .sx-list > .sx-item:last-child > .sx-row { border-bottom: 0; }
-  .sx-row--l1, .sx-item--l1.is-open > .sx-row { padding: 16px 16px 16px 20px; border-bottom-color: var(--line); }
+  .sx-row--l1, .sx-item--l1.is-open > .sx-row { padding: 16px 0 16px 16px; border-bottom-color: var(--line); }
   .sx-item--l1.is-open + .sx-item > .sx-row { border-top: 0; }
   .sx-row--l1 .sx-row__name { font-weight: 500; font-size: 16px; line-height: 20px; }
-  .sx-row--l2 { padding: 16px 16px 16px 32px; border: 0; border-bottom: 1px solid var(--line); }
+  .sx-row--l2 { padding: 16px 0 16px 32px; border: 0; border-bottom: 1px solid var(--line); }
   .sx-row--l2 .sx-row__name { font-size: 16px; line-height: 22px; }
-  .sx-sub__in { padding-left: 0; }
-  .sx-sub__in--boxes { gap: 0; }
+  .sx-sub__in { padding-left: 0; padding-right: 16px; margin-right: -16px; }
+  .sx-sub__in--boxes { gap: 0; padding-right: 0; margin-right: 0; }
+  .sx-row--l0::before { inset: -1px -16px; }
+  .sx-row--l1::before { inset: -1px -16px -1px 0; }
   .sx-sub__in--boxes > :first-child, .sx-sub__in--boxes > :last-child { margin: 0; }
   .sx-nf-sec { padding-top: 0; padding-bottom: 40px; }
   .sx-nf { flex-direction: column; align-items: stretch; gap: 16px; padding: 16px; }
