@@ -153,8 +153,10 @@
   .hero--svc .crumbs { color: #fff; }
 }
 @media (max-width: 1023px) {
-  .intro { grid-template-columns: minmax(0, 1fr); }
-  .intro__toc { display: none; }
+  .intro { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .intro__toc { display: block; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+  .intro__toc ul { position: static; display: flex; flex-wrap: wrap; gap: 10px 24px; }
+  .intro__toc a { font-size: 16px; line-height: 22px; }
   .intro__title-m { display: block; }
   .results { grid-template-columns: minmax(0, 1fr); }
   .results__photo { aspect-ratio: 4 / 3; }
@@ -177,7 +179,10 @@
   .hero--svc .hero__media img { object-position: 50% 50%; }
   .hero--svc .hero__cta { height: 40px; padding: 0 20px; margin-top: 38px; font-size: 14px; line-height: 20px; }
 
-  .intro { padding: 40px 20px 28px; gap: 40px; }
+  .intro { padding: 28px 20px 28px; gap: 20px; }
+  .intro__toc { padding-bottom: 16px; }
+  .intro__toc ul { gap: 8px 16px; }
+  .intro__toc a { font-size: 15px; line-height: 22px; }
   .intro__lead { font: 400 16px/22px var(--sans); }
 
   .sec-head { padding-top: 40px; }
@@ -249,16 +254,5 @@
   .media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; padding: 24px 0 40px; border-top: 0; }
   .media img { height: 40px; max-width: 150px; }
 
-  .island { display: block; position: fixed; z-index: 45; left: 50%; bottom: 20px; width: 350px; max-width: calc(100% - 40px); transform: translate(-50%, calc(100% + 140px)); transition: transform .45s var(--ease-out); } /* скрыт целиком, в т. ч. над плашкой cookie */
-  .island.is-shown { transform: translate(-50%, 0); }
-  .has-cookie .island { bottom: 118px; } /* над плашкой cookie */
-  .island__btn { width: 100%; height: 52px; display: flex; align-items: center; gap: 12px; padding: 0 20px; border-radius: 100px; background: rgba(255,255,255,.72); -webkit-backdrop-filter: blur(16px) saturate(1.1); backdrop-filter: blur(16px) saturate(1.1); box-shadow: var(--shadow-pop); font-size: 16px; line-height: 22px; text-align: left; }
-  .island__cur { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .island__n { color: var(--gray); font-variant-numeric: tabular-nums; }
-  .island .chev { transform: rotate(180deg); }
-  .island.is-open .chev { transform: none; }
-  .island__list { position: absolute; left: 0; right: 0; bottom: calc(100% + 8px); padding: 8px; border-radius: 2px; background: #fff; box-shadow: var(--shadow-pop); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .3s, transform .35s var(--ease-out), visibility 0s .3s; }
-  .island.is-open .island__list { opacity: 1; visibility: visible; transform: none; transition: opacity .3s, transform .35s var(--ease-out); }
-  .island__list a { display: block; padding: 12px; border-radius: 2px; font-size: 16px; line-height: 22px; }
-  .island__list a.is-on { background: var(--light); }
+  .island { display: none !important; } /* меню содержания остаётся вверху в .intro, не перекрывая чат внизу */
 }

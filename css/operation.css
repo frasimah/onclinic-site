@@ -3,7 +3,7 @@
 /* ---------- первый экран ----------
    Фото начинается под шапкой и показывается целиком (пропорция кадра макета 1920×1040),
    текст — слева от лиц: ничего не лежит на лице и лицо не подрезается ни на одной ширине. */
-.hero--op { min-height: 0; padding-top: var(--hdr-h); background: var(--beige); }
+.hero--op { min-height: 0; padding-top: var(--hdr-h); background: transparent; }
 .hero--op .hero__media { top: var(--hdr-h); }
 .hero--op .hero__media img { object-position: 50% 50%; }
 .hero--op .hero__shade { top: var(--hdr-h); background: linear-gradient(90deg, rgba(0,0,0,.26) 0%, rgba(0,0,0,0) 45%); }
@@ -13,7 +13,9 @@
 .hero--op .hero__sub { max-width: 733px; }
 .hero--op .crumbs { width: max-content; max-width: calc(min(100vw, 1920px) * .43 - var(--gutter)); color: rgba(255,255,255,.5); font-weight: 500; }
 .hero--op .crumbs a:hover { color: #fff; }
-.hero-band--op > .promo { width: min(885px, calc(min(100vw, 1920px) * .479 - var(--gutter))); }
+@media (min-width: 1700px) {
+  .hero-band--op > .promo { width: min(885px, calc(min(100vw, 1920px) * .479 - var(--gutter))); }
+}
 
 /* ---------- оглавление и лид ---------- */
 .op-intro .intro__toc ul { gap: 14px; }
@@ -230,7 +232,7 @@
   .hero--op .crumbs { width: auto; max-width: none; }
 }
 @media (min-width: 768px) and (max-width: 1199px) {
-  .hero--op { padding-top: 120px; }
+  .hero--op { padding-top: var(--hdr-h); }
   .hero--op .hero__media { top: auto; }
   .hero--op .hero__inner { aspect-ratio: auto; padding-top: 40px; }
   .hero--op .crumbs { color: rgba(255,255,255,.75); }

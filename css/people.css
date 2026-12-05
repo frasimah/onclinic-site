@@ -87,6 +87,7 @@
 /* дипломы и сертификаты (блок «Лицензии» без кнопки) */
 .lics-wrap--dipl { padding-bottom: 60px; }
 .lics-wrap--dipl .lic img { height: auto; } /* у img есть height=441 — без этого на узких карточках пропорция ломается */
+.vrach .reviews .sec-btn { padding-top: 32px; padding-bottom: 0; }
 
 /* ================= Администрация ================= */
 .adm .phead { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; padding-bottom: clamp(28px, calc(28px + 76 * (100vw - 390px) / 1530), 104px); }
@@ -209,6 +210,7 @@
   .dr-vid__doc .arr { margin-top: 2px; }
 
   .lics-wrap--dipl { padding-bottom: 28px; }
+  .vrach .reviews .sec-btn { padding: 20px 20px 0; }
   .lics-wrap--dipl .snav { display: flex; }
   .lics-wrap--dipl .lic { width: 300px; padding: 12px; }
 

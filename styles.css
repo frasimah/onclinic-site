@@ -139,8 +139,8 @@ body.is-locked { overflow: hidden; }
 .hdr { position: fixed; z-index: 50; top: 0; left: 0; right: 0; }
 .hdr__city { background: var(--light); height: 40px; padding-inline: max(var(--gutter), calc((100% - 1800px) / 2)); overflow: hidden; transition: height .35s var(--ease); }
 .hdr__city-btn { height: 40px; display: inline-flex; align-items: center; gap: 8px; padding-inline: 0; color: var(--gray); font-size: 18px; line-height: 24px; }
-.hdr__bar { position: relative; height: 116px; display: flex; align-items: center; gap: 32px; padding-inline: max(var(--gutter), calc((100% - 1800px) / 2)); transition: height .35s var(--ease), box-shadow .35s var(--ease); }
-.hdr__bar::before { content: ""; position: absolute; inset: 0; background: var(--grad-header); opacity: .97; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); z-index: -1; }
+.hdr__bar { position: relative; height: 70px; display: flex; align-items: center; gap: 32px; padding-inline: max(var(--gutter), calc((100% - 1800px) / 2)); transition: height .35s var(--ease), box-shadow .35s var(--ease); }
+.hdr__bar::before { content: ""; position: absolute; inset: 0; background: var(--grad-header); opacity: 1; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); z-index: -1; }
 .hdr__logo { flex: none; width: 187px; }
 .hdr__logo img { width: 100%; height: auto; }
 .hdr__nav { display: flex; align-items: center; gap: 32px; color: #fff; font-size: 22px; line-height: 30px; margin-right: auto; margin-left: 28px; }
@@ -167,7 +167,7 @@ body.is-locked { overflow: hidden; }
 .hdr.is-compact .hdr__bar { height: 70px; box-shadow: var(--shadow-pop); }
 
 /* выпадающие меню шапки: «Услуги» — во всю ширину («Меню / второй уровень»), остальные — карточкой («Dropdown / Наши сайты») */
-.hdr__bar { --bar: 116px; }
+.hdr__bar { --bar: 70px; }
 .hdr.is-compact .hdr__bar { --bar: 70px; }
 .hdr__dd { position: relative; display: flex; }
 .hdr__dd--mega { position: static; }
@@ -849,10 +849,10 @@ body.is-locked { overflow: hidden; }
   .promo__item img { width: 80px; height: 100px; object-fit: cover; border-radius: 2px; flex: none; }
 }
 @media (min-width: 768px) and (max-width: 1199px) {
-  :root { --hdr-h: 120px; }
-  .hdr__bar { height: 80px; }
+  :root { --hdr-h: 70px; }
+  .hdr__bar { height: 70px; }
   .search-open .hdr.is-compact .hdr__city { height: 40px; }
-  .search-open .hdr.is-compact .hdr__bar { height: 80px; }
+  .search-open .hdr.is-compact .hdr__bar { height: 70px; }
   .stat__num { font-size: min(var(--fs-stat), 11vw); }
   .awards { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
   .hero { flex-direction: column; min-height: 0; padding-top: 120px; background: var(--beige); } /* фото под шапкой, не за ней */
@@ -1007,10 +1007,10 @@ li.faq__item.is-open .faq__ans { grid-template-rows: 1fr; opacity: 1; }
 
 /* Временно скрыта верхняя полоса города */
 .hdr__city { display: none !important; }
-:root { --hdr-h: 116px; }
+:root { --hdr-h: 70px; }
 @media (min-width: 768px) and (max-width: 1199px) {
-  :root { --hdr-h: 80px; }
-  .hero { padding-top: 80px; }
+  :root { --hdr-h: 70px; }
+  .hero { padding-top: 70px; }
 }
 @media (max-width: 767px) {
   :root { --hdr-h: 60px; }
