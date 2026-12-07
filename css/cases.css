@@ -19,7 +19,7 @@
 .kcard__doc a { transition: color .2s; }
 .kcard__doc .arr { display: inline-block; margin-left: 12px; vertical-align: 2px; }
 .kcard__doc a:hover { color: var(--accent); }
-.kcard__more { margin-top: auto; }
+.kcard__more { margin-top: auto; border: 1px solid rgba(16,16,16,.12); }
 
 /* ---------- список кейсов ---------- */
 .page--keisy .phead { padding-bottom: clamp(24px, calc(24px + 26 * (100vw - 390px) / 1530), 50px); }
@@ -35,12 +35,14 @@
 .krule { margin: 10px 0; height: 1px; border: 0; background: var(--line); }
 
 .ktags.track { flex-wrap: wrap; overflow: visible; gap: 12px 30px; padding-block: 40px; scroll-snap-type: none; }
+.ktags:not(.is-expanded) .ktag-item--extra { display: none; }
 .ktag { font-size: var(--fs-b); line-height: var(--lh-b); color: var(--gray); white-space: nowrap; transition: color .2s; }
 button.ktag:hover, .ktag.is-on { color: var(--graphite); }
+button.ktag--more { cursor: pointer; font-weight: 500; color: var(--graphite); }
 .ktag.is-on { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
 .kgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 30px; padding-top: 20px; padding-bottom: 40px; }
-.kmore { padding-bottom: 60px; }
+.kmore { display: flex; justify-content: center; padding-bottom: 60px; }
 .knotice-wrap { padding-bottom: 60px; }
 .knotice { display: flex; align-items: center; gap: 20px; padding: 20px 30px 20px 20px; border: 1px solid var(--line); border-radius: 2px; font-size: var(--fs-b); line-height: var(--lh-b); }
 .knotice__ico { width: 28px; height: 28px; flex: none; }
@@ -72,6 +74,9 @@ button.ktag:hover, .ktag.is-on { color: var(--graphite); }
 .kdoc__name:hover { color: var(--accent); }
 .kdoc__btn { flex: none; }
 .khero__btns { display: flex; flex-wrap: wrap; gap: 16px; }
+.khero__dirs { display: flex; flex-wrap: wrap; gap: 10px; }
+.kdir-btn { display: inline-flex; align-items: center; height: 42px; padding: 0 18px; border: 1px solid var(--line); border-radius: 2px; background: #fff; font-size: 15px; line-height: 20px; color: var(--graphite); transition: border-color .2s, background .2s, color .2s; }
+.kdir-btn:hover { border-color: var(--graphite); background: var(--graphite); color: #fff; }
 
 /* почему к лету */
 .kwhy { display: grid; gap: 40px; padding-top: 100px; padding-bottom: 100px; }
@@ -105,6 +110,7 @@ button.ktag:hover, .ktag.is-on { color: var(--graphite); }
 .kprice__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; padding-bottom: clamp(48px, 5vw, 80px); }
 .kprice__item { display: grid; gap: 16px; padding: 30px; border: 1px solid var(--line); border-radius: 2px; }
 .kprice__val { display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px; }
+.kprice__sale { color: var(--accent); }
 .ktour { padding-top: 0; padding-bottom: clamp(40px, 5vw, 80px); }
 @media (max-width: 767px) { .kprice__grid { grid-template-columns: 1fr; gap: 16px; } .kprice__item { padding: 20px; } }
 
@@ -158,6 +164,7 @@ button.ktag:hover, .ktag.is-on { color: var(--graphite); }
   .kselect__caret { right: 16px; }
   .krule { display: none; }
   .ktags.track { flex-wrap: nowrap; overflow-x: auto; gap: 16px; padding: 0 20px 28px; scroll-padding-inline: 20px; }
+  .ktags.track.is-expanded { flex-wrap: wrap; overflow-x: visible; gap: 10px 16px; }
   .kgrid { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 40px 20px 0; border-top: 1px solid var(--line); }
   .kgrid .kcard { padding: 24px 0; border: 0; border-radius: 0; gap: 12px; overflow: visible; }
   .kgrid .kcard + .kcard { border-top: 1px solid var(--line); }
@@ -172,8 +179,7 @@ button.ktag:hover, .ktag.is-on { color: var(--graphite); }
   .kcard__doc { font-size: 12px; line-height: 18px; color: var(--gray); }
   .kcard__doc > span { margin-right: 0; }
   .kcard__doc .arr { display: none; }
-  .kcard__more { margin-top: 0; height: auto; padding: 0; background: none; box-shadow: none; font-size: 16px; line-height: 20px; }
-  .kcard__more:hover, .kcard__more:active { box-shadow: none; background: none; color: var(--accent); }
+  .kcard__more { margin-top: 4px; height: 44px; padding: 0 24px; font-size: 15px; line-height: 20px; border: 1px solid rgba(16,16,16,.12); }
   .kmore { padding: 8px 20px 28px; }
   .kmore .btn { height: 52px; }
   .knotice-wrap { padding-bottom: 40px; }

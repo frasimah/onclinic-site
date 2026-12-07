@@ -3,13 +3,13 @@
 /* ---------- первый экран ----------
    Фото начинается под шапкой и показывается целиком (пропорция кадра макета 1920×1040),
    текст — слева от лиц: ничего не лежит на лице и лицо не подрезается ни на одной ширине. */
-.hero--op { min-height: 0; padding-top: var(--hdr-h); background: transparent; }
+.hero--op { min-height: clamp(580px, 44vw, 820px); padding-top: var(--hdr-h); background: transparent; }
 .hero--op .hero__media { top: var(--hdr-h); }
-.hero--op .hero__media img { object-position: 50% 50%; }
+.hero--op .hero__media img { object-position: 60% 20%; }
 .hero--op .hero__shade { top: var(--hdr-h); background: linear-gradient(90deg, rgba(0,0,0,.26) 0%, rgba(0,0,0,0) 45%); }
-.hero--op .hero__inner { aspect-ratio: 1920 / 1040; padding-top: 20px; }
+.hero--op .hero__inner { min-height: calc(clamp(580px, 44vw, 820px) - var(--hdr-h)); padding-top: 20px; }
 .hero--op .hero__text { max-width: min(760px, calc(min(100vw, 1920px) * .43 - 30px - var(--gutter))); }
-.hero--op .hero__title { margin-top: 50px; font-size: min(var(--fs-h1), 4.1vw); line-height: min(var(--lh-h1), 4.1vw); }
+.hero--op .hero__title { margin-top: 20px; font-size: min(var(--fs-h1), 4.1vw); line-height: min(var(--lh-h1), 4.1vw); }
 .hero--op .hero__sub { max-width: 733px; }
 .hero--op .crumbs { width: max-content; max-width: calc(min(100vw, 1920px) * .43 - var(--gutter)); color: rgba(255,255,255,.5); font-weight: 500; }
 .hero--op .crumbs a:hover { color: #fff; }
@@ -102,7 +102,7 @@
 .op-price { display: flex; flex-direction: column; justify-content: space-between; }
 .op-price__val { display: grid; gap: 10px; }
 .op-price__old { font-weight: 500; font-size: var(--fs-b); line-height: var(--lh-b); color: var(--line); }
-.op-more { padding-bottom: 60px; }
+.op-more { display: flex; justify-content: center; padding-bottom: 60px; }
 
 /* ---------- как формируется стоимость ---------- */
 .op-cost { display: grid; grid-template-columns: minmax(0, 1038fr) minmax(0, 580fr); column-gap: max(60px, calc(100% - 2 * var(--gutter) - 1618px)); align-items: start; padding-bottom: 60px; }
@@ -266,9 +266,9 @@
   /* первый экран: фото (лицо целиком), текст — под фото, а не на лице */
   .hero--op { padding-top: 0; min-height: 0; flex-direction: column; color: var(--graphite); background: none; }
   .hero--op .hero__media { position: relative; inset: auto; top: auto; }
-  .hero--op .hero__media img { height: auto; }
+  .hero--op .hero__media img { width: 100%; aspect-ratio: 390 / 260; height: auto; object-fit: cover; object-position: 50% 20%; }
   .hero--op .hero__shade { display: none; }
-  .hero--op .hero__inner { aspect-ratio: auto; justify-content: flex-start; padding: 24px 20px 28px; background: rgba(200,190,181,.35); }
+  .hero--op .hero__inner { min-height: 0; aspect-ratio: auto; justify-content: flex-start; padding: 24px 20px 28px; background: rgba(200,190,181,.35); }
   .hero--op .hero__title { font-size: 30px; line-height: 34px; }
   .hero--op .hero__cta { margin-top: 18px; }
   .op .promo { padding-top: 0; }

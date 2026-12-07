@@ -11,7 +11,6 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="preload" href="assets/fonts/onest-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/tenor-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/img/klinika-taganskaya/hero.webp" as="image" media="(min-width: 768px)">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="css/places.css">
 <script>document.documentElement.classList.add("js")</script>
@@ -86,7 +85,6 @@
     <div class="pl-hero__text">
       <h1 class="h1 pl-hero__title js-reveal">ОН КЛИНИК на Таганской</h1>
     </div>
-    <div class="pl-hero__photo js-reveal js-reveal--fade"><img src="assets/img/klinika-taganskaya/hero.webp" alt="ОН Клиник на Таганской" width="1500" height="1000"></div>
   </div>
 </section>
 <hr class="pl-rule">
@@ -296,6 +294,40 @@
       <button class="snav__btn js-next" type="button" aria-label="Фотогалерея клиники: вперёд">→</button>
     </div></div>
   <div class="pl-gal js-track"><div class="pl-gal__item js-reveal js-reveal--fade" style="--i:0"><picture><source media="(max-width: 767px)" srcset="assets/img/klinika-taganskaya/gal1-m.webp"><img src="assets/img/klinika-taganskaya/gal1.webp" alt="Фото ОН Клиник на Таганской" loading="lazy" width="1160" height="774"></picture></div><div class="pl-gal__item js-reveal js-reveal--fade" style="--i:1"><picture><source media="(max-width: 767px)" srcset="assets/img/klinika-taganskaya/gal2-m.webp"><img src="assets/img/klinika-taganskaya/gal2.webp" alt="Фото ОН Клиник на Таганской" loading="lazy" width="1160" height="774"></picture></div><div class="pl-gal__item js-reveal js-reveal--fade" style="--i:2"><picture><source media="(max-width: 767px)" srcset="assets/img/klinika-taganskaya/gal3-m.webp"><img src="assets/img/klinika-taganskaya/gal3.webp" alt="Фото ОН Клиник на Таганской" loading="lazy" width="1160" height="774"></picture></div><div class="pl-gal__item js-reveal js-reveal--fade" style="--i:0"><picture><source media="(max-width: 767px)" srcset="assets/img/klinika-taganskaya/gal4-m.webp"><img src="assets/img/klinika-taganskaya/gal4.webp" alt="Фото ОН Клиник на Таганской" loading="lazy" width="1160" height="774"></picture></div><div class="pl-gal__item js-reveal js-reveal--fade" style="--i:1"><picture><source media="(max-width: 767px)" srcset="assets/img/klinika-taganskaya/gal5-m.webp"><img src="assets/img/klinika-taganskaya/gal5.webp" alt="Фото ОН Клиник на Таганской" loading="lazy" width="1160" height="774"></picture></div><div class="pl-gal__item js-reveal js-reveal--fade" style="--i:2"><picture><source media="(max-width: 767px)" srcset="assets/img/klinika-taganskaya/gal6-m.webp"><img src="assets/img/klinika-taganskaya/gal6.webp" alt="Фото ОН Клиник на Таганской" loading="lazy" width="1160" height="774"></picture></div></div>
+</section>
+<section class="reviews sec-line js-carousel">
+  <div class="sec-head wrap"><h2 class="h2 js-reveal">Отзывы</h2><div class="snav js-snav">
+      <button class="snav__btn js-prev" type="button" aria-label="Отзывы: назад">←</button>
+      <span class="snav__count js-count-label">1/1</span>
+      <button class="snav__btn js-next" type="button" aria-label="Отзывы: вперёд">→</button>
+    </div></div>
+  <div class="track revs js-track"><article class="rev">
+      <div class="rev__author"><span class="rev__init">А</span><div class="rev__name"><h3 class="h4">Александра</h3><span class="cap muted">25 сентября 2023</span></div><img class="rev__quote" src="assets/icons/quote.svg" alt="" width="60" height="48"></div>
+      <span class="rev__proc">Риносептопластика</span>
+      <p class="b rev__text">Обращалась с целью проведения риносептопластики. Была сильная асимметрия, искривлена носовая перегородка, достаточно массивная хрящевая часть. Я довольна результатом проведённой операции. Носик получился аккуратный, эстетичный, ровный и что, пожалуй, для меня было главное, очень естественный! Операция была месяц назад, никаких осложнений не возникло, не было ни синяков, ни сильных отеков. Очень довольна работой доктора Майского! Золотые руки ☺️ Рекомендую обращаться.</p>
+      <button class="lbl rev__more link js-expand" type="button" aria-expanded="false"><span class="rev__more-open">Читать полностью</span><span class="rev__more-close">Свернуть</span></button>
+      <div class="rev__doc b"><span class="muted">Врач:</span><b class="lbl">Майский Иван Алексеевич</b></div>
+    </article><article class="rev">
+      <div class="rev__author"><span class="rev__init">Л</span><div class="rev__name"><h3 class="h4">Лариса</h3><span class="cap muted">05 сентября 2024</span></div><img class="rev__quote" src="assets/icons/quote.svg" alt="" width="60" height="48"></div>
+      <span class="rev__proc">Консультация хирурга</span>
+      <p class="b rev__text">Пришла на консультацию. Только про одному вопросу. Во первых доктор мне очень понравился. Говорит только по делу, на все мои вопросы отвечал быстро и доступно для моего понимания, уже через 5 минут знала, что он мой врач. И естественно после моих вопросов и моего решения, в итоге была не одна процедура, а несколько запланировали. Нисколько не нервничала, интуиция говорила что все ок. Я очень очень рада что звёзды так встали и я попала к своему врачу. Спасибо вам огромное и Удачи во всем!</p>
+      <button class="lbl rev__more link js-expand" type="button" aria-expanded="false"><span class="rev__more-open">Читать полностью</span><span class="rev__more-close">Свернуть</span></button>
+      <div class="rev__doc b"><span class="muted">Врач:</span><b class="lbl">Зиятдинов Халиль Камилевич</b></div>
+    </article><article class="rev">
+      <div class="rev__author"><span class="rev__init">Е</span><div class="rev__name"><h3 class="h4">Елена</h3><span class="cap muted">18 мая 2025</span></div><img class="rev__quote" src="assets/icons/quote.svg" alt="" width="60" height="48"></div>
+      <span class="rev__proc">Блефаропластика верхних век</span>
+      <p class="b rev__text">Делала верхнюю блефаропластику у Валерия Сергеевича Еременко. Очень переживала за швы и долгую реабилитацию, но все прошло максимально комфортно. Уже через десять дней вернулась к работе, взгляд стал открытым и свежим, при этом лицо осталось абсолютно естественным. Спасибо команде клиники за внимание и заботу на каждом этапе.</p>
+      <button class="lbl rev__more link js-expand" type="button" aria-expanded="false"><span class="rev__more-open">Читать полностью</span><span class="rev__more-close">Свернуть</span></button>
+      <div class="rev__doc b"><span class="muted">Врач:</span><b class="lbl">Еременко Валерий Сергеевич</b></div>
+    </article><article class="rev">
+      <div class="rev__author"><span class="rev__init">М</span><div class="rev__name"><h3 class="h4">Марина</h3><span class="cap muted">14 марта 2025</span></div><img class="rev__quote" src="assets/icons/quote.svg" alt="" width="60" height="48"></div>
+      <span class="rev__proc">Маммопластика</span>
+      <p class="b rev__text">Долго выбирала клинику и хирурга, остановилась на ОН КЛИНИК и ни разу не пожалела. Подробная консультация, 3D-моделирование, четкий план обследования и внимательный стационар. Результат превзошел ожидания — форма максимально гармоничная, реабилитация прошла спокойно.</p>
+      <button class="lbl rev__more link js-expand" type="button" aria-expanded="false"><span class="rev__more-open">Читать полностью</span><span class="rev__more-close">Свернуть</span></button>
+      <div class="rev__doc b"><span class="muted">Врач:</span><b class="lbl">Ганьшин Вячеслав Павлович</b></div>
+    </article></div>
+  <ul class="trust wrap"><li class="js-reveal" style="--i:0"><img src="assets/img/trust1.webp" alt="" loading="lazy">97% пациентов рекомендуют клинику</li><li class="js-reveal" style="--i:1"><img src="assets/img/trust2.webp" alt="" loading="lazy">Награда «Хорошее место 2025»</li><li class="js-reveal" style="--i:2"><img src="assets/img/trust3.webp" alt="" loading="lazy">4.8 - рейтинг клиники на 2ГИС</li><li class="js-reveal" style="--i:3"><img src="assets/img/trust4.webp" alt="" loading="lazy">83% пациентов рекомендуют клинику</li></ul>
+  <div class="sec-btn wrap"><a class="btn btn--secondary" href="otzyvy.html">Все отзывы</a></div>
 </section>
 <section class="sec-line lics-wrap pl-lics js-carousel">
   <div class="sec-head wrap"><h2 class="h2 js-reveal">Лицензии и сертификаты</h2><div class="snav js-snav">

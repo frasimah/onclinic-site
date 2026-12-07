@@ -137,7 +137,7 @@ a.pl-card:hover .h4 { color: var(--accent); }
 .pl-eq__title a { transition: color .2s; }
 .pl-eq__title a:hover { color: var(--accent); }
 .pl-eq__desc { margin-top: clamp(12px, calc(12px + 12 * (100vw - 390px) / 1530), 24px); }
-.pl-eq__btn { margin-top: clamp(16px, calc(16px + 20 * (100vw - 390px) / 1530), 36px); }
+.pl-eq__btn { margin-top: clamp(16px, calc(16px + 20 * (100vw - 390px) / 1530), 36px); border: 1px solid rgba(16,16,16,.12); }
 
 /* ================= O2one-H810 ================= */
 .pl-ahero { padding-top: clamp(10px, calc(10px + 84 * (100vw - 390px) / 1530), 94px); }
@@ -164,7 +164,7 @@ a.pl-card:hover .h4 { color: var(--accent); }
 .pl-areas__list li { padding: 12px 24px; border-radius: 2px; background: #fff; font-size: var(--fs-bl); line-height: var(--lh-bl); color: var(--gray); }
 .pl-areas__note { margin-top: 40px; max-width: 1100px; font-size: var(--fs-bl); line-height: var(--lh-bl); color: var(--gray); }
 
-.pl-a-other { padding-top: clamp(40px, calc(40px + 90 * (100vw - 390px) / 1530), 130px); padding-bottom: clamp(0px, calc(89 * (100vw - 390px) / 1530), 89px); }
+.pl-a-other { padding-top: clamp(40px, calc(40px + 90 * (100vw - 390px) / 1530), 130px); padding-bottom: clamp(40px, calc(40px + 50 * (100vw - 390px) / 1530), 90px); }
 .pl-a-other .pl-a-h { margin-bottom: clamp(24px, calc(24px + 26 * (100vw - 390px) / 1530), 50px); }
 .pl-oths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; padding: 0 var(--gutter); }
 .pl-oth { display: flex; flex-direction: column; }
@@ -175,9 +175,8 @@ a.pl-card:hover .h4 { color: var(--accent); }
 .pl-oth .h4 { margin-top: 18px; }
 .pl-oth .h4 a { transition: color .2s; }
 .pl-oth .h4 a:hover { color: var(--accent); }
-.pl-oth__desc { margin-top: 18px; font-size: var(--fs-bl); line-height: var(--lh-bl); color: var(--gray); }
-.pl-oth__more { margin-top: auto; padding-top: 37px; align-self: flex-start; }
-.pl-oth__more:hover { color: var(--accent); }
+.pl-oth__desc { margin-top: 18px; margin-bottom: 20px; font-size: var(--fs-bl); line-height: var(--lh-bl); color: var(--gray); }
+.pl-oth__more { margin-top: auto; align-self: flex-start; border: 1px solid rgba(16,16,16,.12); }
 
 /* ================= адаптив ================= */
 @media (min-width: 768px) {
@@ -239,9 +238,9 @@ a.pl-card:hover .h4 { color: var(--accent); }
   .pl-route__map { aspect-ratio: 350 / 340; }
   .pl-route__pin { display: flex; }
   .pl-route__back { display: inline-flex; align-items: center; }
-  .pl-route__tabs { gap: 8px; }
-  .pl-route__tab { padding: 12px; font-size: 16px; line-height: 22px; }
-  .pl-route__tab.is-on { line-height: 20px; padding-block: 12px 14px; }
+  .pl-route__tabs { flex-wrap: nowrap; gap: 0; justify-content: space-between; }
+  .pl-route__tab { flex: 0 1 auto; padding: 12px 4px; font-size: 13px; line-height: 18px; white-space: nowrap; text-align: center; }
+  .pl-route__tab.is-on { padding-block: 12px; line-height: 18px; }
   .pl-contacts { grid-template-columns: minmax(0, 1fr); }
   .pl-contacts > div, .pl-contacts > div:nth-child(2) { padding: 16px 0; }
   .pl-contacts > div:first-child { padding-top: 0; }
@@ -278,8 +277,7 @@ a.pl-card:hover .h4 { color: var(--accent); }
   .pl-eq:last-child { border-bottom: 0; }
   .pl-eq:nth-child(even) .pl-eq__photo { order: 0; }
   .pl-eq__photo { aspect-ratio: 350 / 254; }
-  .pl-eq__btn { height: auto; padding: 0; background: none; box-shadow: none; font-size: 16px; line-height: 20px; }
-  .pl-eq__btn:hover, .pl-eq__btn:active { background: none; box-shadow: none; }
+  .pl-eq__btn { height: 44px; padding: 0 24px; font-size: 15px; line-height: 20px; }
 
   /* O2one-H810 */
   .pl-ahero__grid { row-gap: 24px; }
@@ -299,8 +297,9 @@ a.pl-card:hover .h4 { color: var(--accent); }
   .pl-areas__list { gap: 8px; }
   .pl-areas__list li { padding: 10px 16px; border: 1px solid var(--line); }
   .pl-areas__note { margin-top: 24px; }
+  .pl-a-other { padding-bottom: 40px; }
   .pl-oth { padding: 16px 16px 20px; border: 1px solid var(--line); border-radius: 2px; }
   .pl-oth__photo { aspect-ratio: 268 / 400; }
   .pl-oth .h4, .pl-oth__desc { margin-top: 12px; }
-  .pl-oth__more { padding-top: 12px; font-size: 16px; line-height: 20px; }
+  .pl-oth__more { height: 44px; padding: 0 24px; font-size: 15px; line-height: 20px; }
 }

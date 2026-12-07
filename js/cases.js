@@ -15,6 +15,17 @@
     if (sel) sel.addEventListener("change", () => setActive(sel.value));
   }
 
+  /* раскрытие списка тегов (+10 / Свернуть) */
+  const tagsBox = $(".js-ktags");
+  const tagsMore = $(".js-ktags-more");
+  if (tagsBox && tagsMore) {
+    tagsMore.addEventListener("click", () => {
+      const open = tagsBox.classList.toggle("is-expanded");
+      tagsMore.setAttribute("aria-expanded", String(open));
+      tagsMore.textContent = open ? tagsMore.dataset.close : tagsMore.dataset.open;
+    });
+  }
+
   /* «Показать ещё» */
   const more = $(".js-kmore");
   const grid = $(".js-kgrid");

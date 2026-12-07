@@ -74,7 +74,7 @@
   .vrev__media img { object-position: var(--mx, 50%) 50%; transform-origin: var(--mx, 50%) 0; }
   .vrev__body { padding: 20px 0 0; border: 0; gap: 20px; }
 
-  .rv__more, .rv--video .rv__more { justify-content: flex-start; padding-top: 8px; }
+  .rv__more, .rv--video .rv__more { justify-content: center; padding-top: 8px; }
   .rv__more .btn { height: 52px; padding: 0 28px; font-weight: 500; font-size: 16px; line-height: 20px; }
   .rv-page .cta { border-top: 0; } /* в макете после «Показать ещё» фото записи идёт без линии */
 }

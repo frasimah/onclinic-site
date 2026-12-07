@@ -4,8 +4,8 @@
 .hero--svc .hero__shade { background: linear-gradient(90deg, rgba(0,0,0,.38) 0%, rgba(0,0,0,0) 45%, rgba(0,0,0,.15) 100%); }
 .hero--svc .hero__media img { object-position: 100% 30%; }
 .hero--svc .hero__inner { padding-top: calc(var(--hdr-h) + 20px); }
-.hero--svc .hero__text { gap: 30px; max-width: 760px; }
-.hero--svc .hero__title { max-width: none; margin-top: 56px; }
+.hero--svc .hero__text { gap: 20px; max-width: 760px; }
+.hero--svc .hero__title { max-width: none; margin-top: 24px; }
 .hero--svc .hero__sub { max-width: 760px; }
 .crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 18px; line-height: 24px; color: rgba(255,255,255,.75); }
 .crumbs a { transition: color .2s; }

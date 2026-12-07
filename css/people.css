@@ -17,7 +17,7 @@
 .fchip.is-on { background: var(--graphite); border-color: var(--graphite); color: #fff; }
 
 /* список врачей: карточки из B.doctors(), сеткой (на телефоне — столбиком, а не лентой) */
-.vlist__more { padding-top: clamp(24px, calc(24px + 88 * (100vw - 390px) / 1530), 112px); padding-bottom: clamp(28px, calc(28px + 32 * (100vw - 390px) / 1530), 60px); }
+.vlist__more { display: flex; justify-content: center; padding-top: clamp(24px, calc(24px + 88 * (100vw - 390px) / 1530), 112px); padding-bottom: clamp(28px, calc(28px + 32 * (100vw - 390px) / 1530), 60px); }
 .vlist__btn { height: 58px; padding: 0 20px; border: 1px solid var(--line); box-shadow: none; font-weight: 400; }
 .vlist__btn:hover { box-shadow: none; border-color: var(--graphite); }
 .vlist__btn:active { box-shadow: none; }

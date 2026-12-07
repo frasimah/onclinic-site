@@ -80,14 +80,31 @@
 </header>
 <main class="page page--inner info info--404">
 <section class="nf wrap">
-  <p class="nf__code" aria-hidden="true">404</p>
-  <h1 class="info-h2 nf__title js-reveal">Кажется, мы потеряли эту страницу</h1>
-  <p class="bl nf__text js-reveal" style="--i:1">Бывает: услугу переименовали или страница переехала. Ничего страшного — сейчас найдём вместе. Введите название услуги, процедуры или врача.</p>
-  <form class="nf-search js-search js-reveal" role="search" action="#" style="--i:2">
-    <label class="nf-search__field"><input type="search" name="q" placeholder=" " aria-label="Поиск по сайту" autocomplete="off"><span class="nf-search__ph" aria-hidden="true">Например: биоревитализация, блефаропластика, косметолог</span></label>
-    <button class="btn btn--primary nf-search__btn" type="submit">Найти</button>
-  </form>
-  <a class="btn btn--secondary nf__home" href="index.html">На главную</a>
+  <nav class="crumbs-in" aria-label="Хлебные крошки"><a href="index.html">главная</a><span aria-current="page">страница не найдена</span></nav>
+  <div class="nf__grid">
+    <div class="nf__main">
+      <p class="nf__code" aria-hidden="true">404</p>
+      <h1 class="info-h2 nf__title js-reveal">Кажется, мы потеряли эту страницу</h1>
+      <p class="bl nf__text js-reveal" style="--i:1">Бывает: услугу переименовали или страница переехала. Ничего страшного — сейчас найдём вместе. Введите название услуги, процедуры или врача.</p>
+      <form class="nf-search js-search js-reveal" role="search" action="#" style="--i:2">
+        <label class="nf-search__field"><input type="search" name="q" placeholder=" " aria-label="Поиск по сайту" autocomplete="off"><span class="nf-search__ph" aria-hidden="true">Например: биоревитализация, блефаропластика, косметолог</span></label>
+        <button class="btn btn--primary nf-search__btn" type="submit">Найти</button>
+      </form>
+      <a class="btn btn--secondary nf__home" href="index.html">На главную</a>
+    </div>
+    <div class="nf-promos js-reveal" style="--i:2">
+      <h2 class="h4 nf-promos__h">Посмотрите, какие акции у нас есть</h2>
+      <div class="promo js-carousel">
+        <div class="promo__head"><span class="h4">Акции</span><div class="snav js-snav">
+      <button class="snav__btn js-prev" type="button" aria-label="Акции: назад">←</button>
+      <span class="snav__count js-count-label">1/1</span>
+      <button class="snav__btn js-next" type="button" aria-label="Акции: вперёд">→</button>
+    </div></div>
+        <div class="promo__list track js-track"><a class="promo__item" href="novost.html"><img src="assets/img/promo1.webp" alt="" width="80" height="100"><span>RF-лифтинг Morpheus 8<br><b>со скидкой до 50%</b></span></a><a class="promo__item" href="novost.html"><img src="assets/img/promo2.webp" alt="" width="80" height="100"><span>Композитный SMAS-лифтинг<br><b>со скидкой 50%</b></span></a><a class="promo__item" href="blefaroplastika.html"><img src="assets/img/promo1.webp" alt="" width="80" height="100"><span>Блефаропластика «под ключ»<br><b>от 63 250 ₽</b></span></a></div>
+      </div>
+      <a class="btn btn--secondary nf-promos__all" href="akcii.html">Все акции</a>
+    </div>
+  </div>
 </section>
 <section class="sec-line nf-go">
   <div class="wrap">
