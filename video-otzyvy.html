@@ -85,11 +85,12 @@
   
 </section>
 <section class="rv wrap rv--video" aria-label="Видеоотзывы">
+  <div class="rv__dirs" role="group" aria-label="Фильтр по направлению"><div class="rv-chips"><button class="rv-chip is-on js-rv-dir" type="button" data-dir="all" aria-pressed="true">Все направления</button><button class="rv-chip js-rv-dir" type="button" data-dir="plastic" aria-pressed="false">Пластическая хирургия</button><button class="rv-chip js-rv-dir" type="button" data-dir="cosmetology" aria-pressed="false">Косметология</button><button class="rv-chip js-rv-dir" type="button" data-dir="trichology" aria-pressed="false">Трихология</button><button class="rv-chip js-rv-dir" type="button" data-dir="podology" aria-pressed="false">Медицинский маникюр и педикюр</button></div></div>
   <div class="rv__bar">
     <a class="rv-switch is-on js-rswitch" href="otzyvy.html" role="switch" aria-checked="true"><span class="rv-switch__track"></span><span>Только с видео</span></a>
     <button class="btn btn--primary rv__add js-rmodal-open" type="button" aria-haspopup="dialog" aria-controls="rmodal">Оставить отзыв</button>
   </div>
-  <div class="rv__grid"><article class="rv-item vrev js-reveal" style="--i:0">
+  <div class="rv__grid"><article class="rv-item vrev js-reveal" style="--i:0" data-dir="plastic">
       <div class="vrev__media" style="--mx:60%">
         <img src="assets/img/video-otzyvy/sergey.webp" alt="Сергей — видеоотзыв" loading="eager" width="1536" height="822">
         <button class="vrev__play" type="button" aria-label="Смотреть видеоотзыв: Сергей"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12 0 0v24z" fill="#fff"/></svg></button>
@@ -102,7 +103,7 @@
       </div>
         <p class="b rv-doc"><span>Врач:</span><a class="rv-link" href="vrach.html">Еременко Валерий Сергеевич<svg class="arr" viewBox="0 0 8 8" aria-hidden="true"><path d="M1 7 7 1M2.5 1H7v4.5" fill="none" stroke="currentColor"/></svg></a></p>
       </div>
-    </article><article class="rv-item vrev js-reveal" style="--i:1">
+    </article><article class="rv-item vrev js-reveal" style="--i:1" data-dir="cosmetology">
       <div class="vrev__media" style="--mx:50%">
         <img src="assets/img/video-otzyvy/anna.webp" alt="Анна Е. — видеоотзыв" loading="eager" width="1536" height="875">
         <button class="vrev__play" type="button" aria-label="Смотреть видеоотзыв: Анна Е."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12 0 0v24z" fill="#fff"/></svg></button>
@@ -115,7 +116,7 @@
       </div>
         <p class="b rv-doc"><span>Врач:</span><a class="rv-link" href="vrach.html">Еременко Валерий Сергеевич<svg class="arr" viewBox="0 0 8 8" aria-hidden="true"><path d="M1 7 7 1M2.5 1H7v4.5" fill="none" stroke="currentColor"/></svg></a></p>
       </div>
-    </article><article class="rv-item vrev js-reveal" style="--i:0">
+    </article><article class="rv-item vrev js-reveal" style="--i:0" data-dir="cosmetology">
       <div class="vrev__media" style="--mx:50%">
         <img src="assets/img/video-otzyvy/anna.webp" alt="Анна Е. — видеоотзыв" loading="lazy" width="1536" height="875">
         <button class="vrev__play" type="button" aria-label="Смотреть видеоотзыв: Анна Е."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12 0 0v24z" fill="#fff"/></svg></button>
@@ -128,7 +129,7 @@
       </div>
         <p class="b rv-doc"><span>Врач:</span><a class="rv-link" href="vrach.html">Еременко Валерий Сергеевич<svg class="arr" viewBox="0 0 8 8" aria-hidden="true"><path d="M1 7 7 1M2.5 1H7v4.5" fill="none" stroke="currentColor"/></svg></a></p>
       </div>
-    </article><article class="rv-item vrev js-reveal" style="--i:1">
+    </article><article class="rv-item vrev js-reveal" style="--i:1" data-dir="plastic">
       <div class="vrev__media" style="--mx:60%">
         <img src="assets/img/video-otzyvy/sergey.webp" alt="Сергей — видеоотзыв" loading="lazy" width="1536" height="822">
         <button class="vrev__play" type="button" aria-label="Смотреть видеоотзыв: Сергей"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12 0 0v24z" fill="#fff"/></svg></button>
@@ -141,7 +142,7 @@
       </div>
         <p class="b rv-doc"><span>Врач:</span><a class="rv-link" href="vrach.html">Еременко Валерий Сергеевич<svg class="arr" viewBox="0 0 8 8" aria-hidden="true"><path d="M1 7 7 1M2.5 1H7v4.5" fill="none" stroke="currentColor"/></svg></a></p>
       </div>
-    </article><article class="rv-item vrev js-reveal" style="--i:0">
+    </article><article class="rv-item vrev js-reveal" style="--i:0" data-dir="plastic">
       <div class="vrev__media" style="--mx:60%">
         <img src="assets/img/video-otzyvy/sergey.webp" alt="Сергей — видеоотзыв" loading="lazy" width="1536" height="822">
         <button class="vrev__play" type="button" aria-label="Смотреть видеоотзыв: Сергей"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12 0 0v24z" fill="#fff"/></svg></button>
@@ -154,7 +155,7 @@
       </div>
         <p class="b rv-doc"><span>Врач:</span><a class="rv-link" href="vrach.html">Еременко Валерий Сергеевич<svg class="arr" viewBox="0 0 8 8" aria-hidden="true"><path d="M1 7 7 1M2.5 1H7v4.5" fill="none" stroke="currentColor"/></svg></a></p>
       </div>
-    </article><article class="rv-item vrev js-reveal" style="--i:1">
+    </article><article class="rv-item vrev js-reveal" style="--i:1" data-dir="cosmetology">
       <div class="vrev__media" style="--mx:50%">
         <img src="assets/img/video-otzyvy/anna.webp" alt="Анна Е. — видеоотзыв" loading="lazy" width="1536" height="875">
         <button class="vrev__play" type="button" aria-label="Смотреть видеоотзыв: Анна Е."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12 0 0v24z" fill="#fff"/></svg></button>
@@ -168,6 +169,7 @@
         <p class="b rv-doc"><span>Врач:</span><a class="rv-link" href="vrach.html">Еременко Валерий Сергеевич<svg class="arr" viewBox="0 0 8 8" aria-hidden="true"><path d="M1 7 7 1M2.5 1H7v4.5" fill="none" stroke="currentColor"/></svg></a></p>
       </div>
     </article></div>
+  <p class="b rv__empty js-rv-empty" hidden>По выбранному направлению отзывов пока нет. Вы можете <button class="rv__empty-btn js-rmodal-open" type="button">оставить отзыв</button> или выбрать другое направление.</p>
   <div class="rv__more"><button class="btn btn--secondary" type="button">Показать ещё</button></div>
 </section>
 <section class="cta sec-line" id="zapis">

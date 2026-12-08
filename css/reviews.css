@@ -6,8 +6,17 @@
 
 .rv { padding-bottom: 96px; }
 
-/* «Только с видео» + «Оставить отзыв» */
-.rv__bar { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-top: clamp(32px, calc(32px + 18 * (100vw - 390px) / 1530), 50px); padding-bottom: 20px; }
+/* фильтр по направлениям + «Только с видео» + «Оставить отзыв» */
+.rv__dirs { padding-top: clamp(28px, calc(28px + 12 * (100vw - 390px) / 1530), 40px); }
+.rv-chips { display: flex; flex-wrap: wrap; gap: 12px; }
+.rv-chip { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 20px; border: 1px solid var(--line); border-radius: 2px; background: #fff; color: var(--graphite); font-size: var(--fs-b); line-height: var(--lh-b); white-space: nowrap; cursor: pointer; transition: background .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease), transform .2s var(--ease); }
+.rv-chip:hover { border-color: var(--graphite); }
+.rv-chip.is-on { background: var(--graphite); border-color: var(--graphite); color: #fff; }
+.rv-chip:focus-visible { outline: none; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--graphite); }
+
+.rv__bar { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-top: clamp(24px, calc(24px + 12 * (100vw - 390px) / 1530), 36px); padding-bottom: 20px; }
+.rv__empty { padding: 48px 0 36px; color: var(--gray); }
+.rv__empty-btn { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .rv__add { padding: 0 32px; font-weight: 400; margin-bottom: 3px; } /* в макете переключатель опущен на 3 px ниже кнопки */
 .rv-switch { display: inline-flex; align-items: center; gap: clamp(12px, calc(12px + 10 * (100vw - 390px) / 1530), 22px); font-size: var(--fs-b); line-height: var(--lh-b); -webkit-tap-highlight-color: transparent; }
 .rv-switch__track { position: relative; width: 72px; height: 38px; flex: none; border: 1px solid var(--line); border-radius: 100px; background: #fff; transition: border-color .25s var(--ease); }
@@ -55,7 +64,11 @@
 /* ---------- телефон (макет 390) ---------- */
 @media (max-width: 767px) {
   .rv { padding-bottom: 28px; }
-  .rv__bar { flex-direction: column-reverse; align-items: stretch; gap: 28px; padding-top: 32px; padding-bottom: 28px; }
+  .rv__dirs { padding-top: 24px; }
+  .rv-chips { flex-wrap: nowrap; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+  .rv-chips::-webkit-scrollbar { display: none; }
+  .rv-chip { flex: none; height: 42px; padding: 0 16px; font-size: 15px; line-height: 20px; }
+  .rv__bar { flex-direction: column-reverse; align-items: stretch; gap: 28px; padding-top: 24px; padding-bottom: 28px; }
   .rv__add { width: 100%; margin: 0; padding: 0 24px; font-weight: 500; font-size: 16px; line-height: 20px; }
   .rv-switch { align-self: flex-start; font-size: 16px; line-height: 22px; }
 

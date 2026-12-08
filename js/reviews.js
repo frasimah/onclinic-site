@@ -82,6 +82,33 @@
     });
   }
 
+  /* фильтр по направлениям */
+  const dirChips = [...document.querySelectorAll(".js-rv-dir")];
+  const rvItems = [...document.querySelectorAll(".rv-item")];
+  const rvEmpty = document.querySelector(".js-rv-empty");
+  const rvMore = document.querySelector(".rv__more");
+  if (dirChips.length && rvItems.length) {
+    dirChips.forEach((chip) => chip.addEventListener("click", () => {
+      const dir = chip.dataset.dir || "all";
+      dirChips.forEach((c) => {
+        const on = c === chip;
+        c.classList.toggle("is-on", on);
+        c.setAttribute("aria-pressed", String(on));
+      });
+      let visible = 0;
+      rvItems.forEach((item) => {
+        const match = dir === "all" || item.dataset.dir === dir;
+        item.hidden = !match;
+        if (match) {
+          item.classList.add("is-in");
+          visible++;
+        }
+      });
+      if (rvEmpty) rvEmpty.hidden = visible > 0;
+      if (rvMore) rvMore.hidden = visible === 0;
+    }));
+  }
+
   /* «Только с видео» */
   document.querySelectorAll(".js-rswitch").forEach((a) => {
     const initial = a.classList.contains("is-on");
