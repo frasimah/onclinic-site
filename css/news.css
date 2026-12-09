@@ -57,11 +57,20 @@
 /* услуги, на которые действует акция */
 .nw-svc { padding-top: clamp(40px, calc(40px + 92 * (100vw - 390px) / 1530), 132px); }
 .nw-svc .h3 { margin-bottom: clamp(12px, calc(12px + 14 * (100vw - 390px) / 1530), 26px); }
-.nw-svc__row { display: flex; align-items: center; gap: 40px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.nw-svc__row { position: relative; isolation: isolate; display: flex; align-items: center; gap: 40px; padding: 26px 0; border-bottom: 1px solid var(--line); }
 .nw-svc__name, .nw-svc__price { font: 400 clamp(24px, calc(24px + 8 * (100vw - 390px) / 1530), 32px)/clamp(28px, calc(28px + 10 * (100vw - 390px) / 1530), 38px) var(--serif); }
 .nw-svc__name { flex: 1; min-width: 0; }
 .nw-svc__price { flex: none; min-width: min(320px, 17vw); text-align: right; white-space: nowrap; color: var(--graphite); }
 .nw-svc__link { flex: none; border: 1px solid rgba(16,16,16,.12); }
+@media (hover: hover) and (pointer: fine) {
+  .nw-svc__row::before { content: ""; position: absolute; inset: -1px -24px; z-index: -1; background: var(--graphite); opacity: 0; pointer-events: none; transition: opacity .22s ease; }
+  .nw-svc__row:hover { z-index: 1; border-bottom-color: transparent; color: #fff; }
+  .nw-svc__row:hover::before { opacity: 1; }
+  .nw-svc__row:hover .nw-svc__name, .nw-svc__row:hover .nw-svc__price { color: #fff; }
+  .nw-svc__row:hover .nw-svc__link { background: #fff; border-color: transparent; color: var(--graphite); box-shadow: none; }
+  .nw-svc__row:hover .nw-svc__link:hover { background: #EDEDED; color: var(--graphite); box-shadow: 0 8px 20px -6px rgba(0, 0, 0, .45); transform: translateY(-1.5px); }
+  .nw-svc__row:hover .nw-svc__link:active { background: #E0E0E0; color: var(--graphite); transform: translateY(0) scale(.97); }
+}
 
 /* врачи, участвующие в акции (карточки кита .doc) */
 .nw-docs { padding-bottom: 60px; }
