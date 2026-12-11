@@ -632,11 +632,6 @@
     let active = ids[0];
     for (const s of spies) if (s.getBoundingClientRect().top <= y) active = s.id;
     setActive(active);
-    if (island) {
-      const first = spies[0].getBoundingClientRect().top;
-      const last = spies[spies.length - 1].getBoundingClientRect().bottom;
-      island.classList.toggle("is-shown", first < innerHeight * 0.8 && last > innerHeight * 0.3);
-    }
   };
   let raf = 0;
   addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
@@ -647,5 +642,64 @@
     btn.addEventListener("click", () => toggle(!island.classList.contains("is-open")));
     island.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => toggle(false)));
     document.addEventListener("click", (ev) => { if (!island.contains(ev.target)) toggle(false); });
+    document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") toggle(false); });
   }
+})();
+
+/* хлебные крошки с выпадающим списком */
+(() => {
+  const items = [...document.querySelectorAll(".js-crumb-dd")];
+  if (!items.length) return;
+  const fineHover = matchMedia("(hover: hover) and (pointer: fine)");
+  const timers = new WeakMap();
+  const clearTimer = (el) => { const t = timers.get(el); if (t) { clearTimeout(t); timers.delete(el); } };
+  const setOpen = (el, open, pin = null) => {
+    clearTimer(el);
+    if (open) items.forEach((other) => { if (other !== el) setOpen(other, false, false); });
+    if (!open) delete el.dataset.pinned;
+    else if (pin === true) el.dataset.pinned = "1";
+    else if (pin === false) delete el.dataset.pinned;
+    el.classList.toggle("is-open", open);
+    const btn = el.querySelector(".js-crumb-btn");
+    if (btn) btn.setAttribute("aria-expanded", String(open));
+    const nav = el.closest(".crumbs-in, .crumbs, .crumbs-m");
+    if (nav) nav.classList.toggle("is-dd-open", !!nav.querySelector(".js-crumb-dd.is-open"));
+    const hero = el.closest(".hero");
+    if (hero) hero.classList.toggle("is-dd-open", !!hero.querySelector(".js-crumb-dd.is-open"));
+    const menu = el.querySelector(".crumb-dd__menu");
+    if (menu) {
+      menu.classList.remove("is-right");
+      if (open && innerWidth >= 768) {
+        const r = menu.getBoundingClientRect();
+        if (r.right > innerWidth - 20) menu.classList.add("is-right");
+      }
+    }
+  };
+  items.forEach((el) => {
+    const btn = el.querySelector(".js-crumb-btn");
+    if (!btn) return;
+    btn.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      const isOpen = el.classList.contains("is-open");
+      if (!isOpen) setOpen(el, true, true);
+      else if (el.dataset.pinned !== "1") setOpen(el, true, true);
+      else setOpen(el, false, false);
+    });
+    el.addEventListener("mouseenter", () => {
+      if (!fineHover.matches) return;
+      clearTimer(el);
+      if (!el.classList.contains("is-open")) setOpen(el, true, false);
+    });
+    el.addEventListener("mouseleave", () => {
+      if (!fineHover.matches || el.dataset.pinned === "1") return;
+      clearTimer(el);
+      timers.set(el, setTimeout(() => setOpen(el, false, false), 150));
+    });
+  });
+  document.addEventListener("click", (ev) => {
+    if (!ev.target.closest(".js-crumb-dd")) items.forEach((el) => setOpen(el, false, false));
+  });
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape") items.forEach((el) => setOpen(el, false, false));
+  });
 })();

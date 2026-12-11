@@ -213,7 +213,7 @@ a.pl-card:hover .h4 { color: var(--accent); }
   .pl-m { display: inline; }
   .pl-rule { display: none; }
   .pl .sec-head { flex-wrap: nowrap; align-items: center; }
-  .pl .crumbs-in { display: block; } /* длинная последняя крошка переносится по словам, а не целиком */
+  .pl .crumbs-in { display: flex; flex-wrap: wrap; align-items: center; } /* длинная крошка переносится, dropdown остаётся строчным */
   .pl .sec-head .h2 { flex: 1; min-width: 0; }
 
   /* наши клиники */

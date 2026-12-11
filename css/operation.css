@@ -11,8 +11,8 @@
 .hero--op .hero__text { max-width: min(760px, calc(min(100vw, 1920px) * .43 - 30px - var(--gutter))); }
 .hero--op .hero__title { margin-top: 20px; font-size: min(var(--fs-h1), 4.1vw); line-height: min(var(--lh-h1), 4.1vw); }
 .hero--op .hero__sub { max-width: 733px; }
-.hero--op .crumbs { width: max-content; max-width: calc(min(100vw, 1920px) * .43 - var(--gutter)); color: rgba(255,255,255,.5); font-weight: 500; }
-.hero--op .crumbs a:hover { color: #fff; }
+.hero--op .crumbs { width: auto; max-width: calc(min(100vw, 1920px) * .43 - var(--gutter)); color: rgba(255,255,255,.78); font-weight: 400; }
+.hero--op .crumbs .crumb-link:hover, .hero--op .crumbs .crumb-dd__btn:hover, .hero--op .crumbs .crumb-dd.is-open .crumb-dd__btn { color: #fff; }
 @media (min-width: 1700px) {
   .hero-band--op > .promo { width: min(885px, calc(min(100vw, 1920px) * .479 - var(--gutter))); }
 }
@@ -437,7 +437,4 @@
   .op-ver__doc { gap: 16px; }
   .op-ver__doc img { width: 72px; height: 72px; border-radius: 2px; }
   .op-ver__val { padding: 16px 0; border: 0; }
-
-  /* островок при плашке cookie поднят на 118px (service.css) — в скрытом состоянии уводим его за край экрана */
-  .op.has-cookie .island:not(.is-shown) { transform: translate(-50%, calc(100% + 140px)); }
 }

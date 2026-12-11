@@ -55,7 +55,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 90px; }
-body { margin: 0; background: var(--white); color: var(--graphite); font-family: var(--sans); font-size: var(--fs-b); line-height: var(--lh-b); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; }
+body { margin: 0; background: var(--white); color: var(--graphite); font-family: var(--sans); font-size: var(--fs-b); line-height: var(--lh-b); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip; }
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
@@ -270,8 +270,9 @@ body.is-locked { overflow: hidden; }
 
 /* ---------- первый экран ---------- */
 .hero-band { position: relative; }
-.hero { position: relative; min-height: clamp(580px, 44vw, 820px); display: flex; overflow: hidden; color: #fff; isolation: isolate; }
-.hero__media { position: absolute; inset: 0; z-index: -2; background: var(--beige); }
+.hero { position: relative; min-height: clamp(580px, 44vw, 820px); display: flex; overflow-x: clip; overflow-y: visible; color: #fff; isolation: isolate; }
+.hero.is-dd-open, .hero:has(.crumb-dd.is-open) { z-index: 6; }
+.hero__media { position: absolute; inset: 0; z-index: -2; background: var(--beige); overflow: hidden; }
 .hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 100% 0; transform-origin: 75% 35%; animation: heroZoom 9s var(--ease-out) both; will-change: transform; }
 @keyframes heroZoom { from { transform: scale(1.09); } to { transform: scale(1); } }
 .hero__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.2) 0%, rgba(0,0,0,0) 50%); }
@@ -875,19 +876,40 @@ body.is-locked { overflow: hidden; }
 /* внутренние страницы: шапка не лежит поверх контента; крошки, H1, вводный абзац (макеты «Пациентам», «Новости», «Врачи») */
 .page--inner { padding-top: var(--hdr-h); }
 .phead { padding-top: 20px; padding-bottom: clamp(40px, calc(40px + 40 * (100vw - 390px) / 1530), 80px); }
-.crumbs-in { display: flex; flex-wrap: wrap; font-size: var(--fs-b); line-height: var(--lh-b); color: var(--gray); }
-.crumbs-in > * + *::before { content: "-"; margin: 0 10px; color: var(--gray); }
-.crumbs-in a { transition: color .2s; }
-.crumbs-in a:hover { color: var(--graphite); }
-.crumbs-in [aria-current] { color: var(--gray); }
+.crumbs-in { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; position: relative; font-size: var(--fs-b); line-height: var(--lh-b); color: var(--gray); }
+.crumbs-in.is-dd-open, .crumbs-in:has(.crumb-dd.is-open),
+.crumbs-m.is-dd-open, .crumbs-m:has(.crumb-dd.is-open),
+.crumbs.is-dd-open, .crumbs:has(.crumb-dd.is-open) { position: relative; z-index: 42; }
+.crumbs-in .crumb-link, .crumbs-m .crumb-link { transition: color .2s; }
+.crumbs-in .crumb-link:hover, .crumbs-m .crumb-link:hover { color: var(--graphite); }
+.crumbs-in .crumb-cur { color: var(--gray); }
+.crumb-sep { color: var(--line); user-select: none; }
+.crumb-dd { position: relative; display: inline-flex; align-items: center; }
+.crumb-dd__btn { display: inline-flex; align-items: center; gap: 5px; padding: 2px 0; font: inherit; color: inherit; cursor: pointer; transition: color .2s; }
+.crumb-dd__btn .chev { width: 9px; height: 6px; flex: none; transition: transform .2s var(--ease); }
+.crumb-dd.is-open .crumb-dd__btn { color: var(--graphite); font-weight: 500; }
+.crumb-dd.is-open .crumb-dd__btn .chev { transform: rotate(180deg); }
+.crumb-dd__menu { position: absolute; z-index: 45; left: -12px; top: calc(100% + 8px); width: 310px; max-width: calc(100vw - 40px); max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; padding: 10px 8px; border-radius: 8px; background: #fff; color: var(--graphite); box-shadow: var(--shadow-pop); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .18s var(--ease-out), transform .18s var(--ease-out), visibility 0s .18s; pointer-events: none; }
+.crumb-dd__menu.is-right { left: auto; right: -12px; }
+.crumb-dd.is-open .crumb-dd__menu { opacity: 1; visibility: visible; transform: none; transition: opacity .18s var(--ease-out), transform .18s var(--ease-out); pointer-events: auto; }
+.crumb-dd__head, .crumb-dd__link { display: block; padding: 9px 12px; border-radius: 6px; font-size: 16px; line-height: 22px; color: var(--graphite); transition: background .15s; text-align: left; }
+.crumb-dd__head { font-weight: 500; }
+.crumb-dd__sep { display: block; height: 1px; margin: 4px 12px; background: var(--line); opacity: .65; flex: none; }
+.crumb-dd__head:hover, .crumb-dd__link:hover, .crumb-dd__link.is-cur { background: var(--light); }
+.crumb-dd__link.is-cur { font-weight: 500; }
+@media (hover: hover) and (pointer: fine) {
+  .crumbs-in .crumb-dd__btn:hover, .crumbs-m .crumb-dd__btn:hover { color: var(--graphite); }
+}
 .phead__title { margin-top: clamp(34px, calc(34px + 74 * (100vw - 390px) / 1530), 108px); }
 .phead__lead { margin-top: clamp(12px, calc(12px + 36 * (100vw - 390px) / 1530), 48px); max-width: 1100px; color: var(--gray); }
 @media (max-width: 767px) {
   .page--inner { padding-top: 0; } /* на телефоне отступ под шапку уже у body */
   .phead { padding-top: 10px; }
-  .crumbs-in { display: block; font-size: 12px; line-height: 18px; } /* длинная крошка переносится по словам */
-  .crumbs-in > * + *::before { content: "/"; margin: 0 4px; }
-  .crumbs-in [aria-current] { color: var(--graphite); font-size: 14px; }
+  .crumbs-in { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 13px; line-height: 18px; }
+  .crumbs-in .crumb-cur { color: var(--graphite); }
+  .crumb-dd { position: static; }
+  .crumb-dd__menu, .crumb-dd__menu.is-right { left: 0; right: 0; width: auto; max-width: none; top: calc(100% + 6px); }
+  .crumb-dd__head, .crumb-dd__link { display: flex; align-items: center; min-height: 44px; padding: 10px 12px; }
 }
 
 /* ---------- Emil Kowalski Motion & Hover Polish (tactile press + touch-safe hover choreography) ---------- */
