@@ -157,8 +157,8 @@
   .intro { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 48px; }
   .intro__toc { display: none; }
   .intro__title-m { display: block; }
-  .js-spy { scroll-margin-top: calc(var(--hdr-h) + 76px); }
-  .island { display: block; position: sticky; top: var(--hdr-h); z-index: 35; background: rgba(255,255,255,.96); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 10px var(--gutter); }
+  .js-spy { scroll-margin-top: calc(var(--hdr-h) + 16px); }
+  .island { display: block; position: relative; z-index: 35; padding: 20px var(--gutter) 0; } /* плашка «Содержание» стоит в потоке над вводным текстом, ни к чему не прикреплена */
   .island__in { position: relative; max-width: 440px; margin: 0 auto; }
   .island__btn { width: 100%; height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 20px; border-radius: 100px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-pop); font-size: 16px; line-height: 22px; text-align: left; }
   .island__cur { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -264,6 +264,6 @@
   .media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; padding: 24px 0 40px; border-top: 0; }
   .media img { height: 40px; max-width: 150px; }
 
-  .island { padding: 8px 20px; }
+  .island { padding: 16px 20px 0; }
   .island__in { max-width: 350px; }
 }
