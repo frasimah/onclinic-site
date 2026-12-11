@@ -232,10 +232,13 @@
   .hero--op .crumbs { width: auto; max-width: none; }
 }
 @media (min-width: 768px) and (max-width: 1199px) {
-  .hero--op { padding-top: var(--hdr-h); }
+  .hero--op { padding-top: var(--hdr-h); min-height: 0; color: var(--graphite); background: none; }
   .hero--op .hero__media { top: auto; }
-  .hero--op .hero__inner { aspect-ratio: auto; padding-top: 40px; }
-  .hero--op .crumbs { color: rgba(255,255,255,.75); }
+  .hero--op .hero__inner { min-height: 0; aspect-ratio: auto; padding-top: 32px; padding-bottom: 36px; background: rgba(200,190,181,.35); }
+  .hero--svc.hero--op .crumbs, .hero--op .crumbs { color: var(--gray); }
+  .hero--svc.hero--op .crumbs .crumb-sep, .hero--op .crumbs .crumb-sep { color: var(--line); }
+  .hero--svc.hero--op .crumbs .crumb-link:hover, .hero--svc.hero--op .crumbs .crumb-dd__btn:hover, .hero--svc.hero--op .crumbs .crumb-dd.is-open .crumb-dd__btn,
+  .hero--op .crumbs .crumb-link:hover, .hero--op .crumbs .crumb-dd__btn:hover, .hero--op .crumbs .crumb-dd.is-open .crumb-dd__btn { color: var(--graphite); }
 }
 
 @media (max-width: 1023px) {
